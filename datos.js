@@ -248,61 +248,6 @@
     });
   }
 
-  /* ---------- Calculadora de inflación ---------- */
-  function calculadora(ipc) {
-    // Índice de precios mensual (enero 1976 = 1)
-    var indice = {}, f = 1, meses = [];
-    ipc.forEach(function (p) {
-      if (p[0] < "1976-01") return;
-      f *= 1 + p[1] / 100;
-      indice[p[0]] = f; meses.push(p[0]);
-    });
-    // El índice de un mes incluye su propia inflación: "pesos de enero" = nivel de precios de enero
-    var primero = meses[0], ultimo = meses[meses.length - 1];
-    var añoIni = +primero.slice(0, 4), añoFin = +ultimo.slice(0, 4);
-
-    function llenar(selMes, selAño, valor) {
-      MESES.forEach(function (n, i) { var o = new Option(n.charAt(0).toUpperCase() + n.slice(1), String(i + 1).padStart(2, "0")); selMes.add(o); });
-      for (var a = añoFin; a >= añoIni; a--) selAño.add(new Option(a, a));
-      selMes.value = valor.slice(5); selAño.value = valor.slice(0, 4);
-    }
-    var dm = $("calc-desde-mes"), da = $("calc-desde-anio"), hm = $("calc-hasta-mes"), ha = $("calc-hasta-anio");
-    var inicial = (añoFin - 10) + ultimo.slice(4);
-    llenar(dm, da, indice[inicial] ? inicial : primero);
-    llenar(hm, ha, ultimo);
-    var monto = $("calc-monto");
-
-    function leerMonto() { return parseInt(String(monto.value).replace(/[^\d]/g, ""), 10) || 0; }
-    function acotar(m) { return m < primero ? primero : (m > ultimo ? ultimo : m); }
-    function calcular() {
-      var v = leerMonto();
-      var desde = acotar(da.value + "-" + dm.value), hasta = acotar(ha.value + "-" + hm.value);
-      var factor = indice[hasta] / indice[desde];
-      var res = Math.round(v * factor);
-      var cambio = (factor - 1) * 100;
-      $("calc-resultado").querySelector(".dt-calc-num").textContent = "$" + num(res, 0);
-      var txt = "$" + num(v, 0) + " de " + nombreMes(desde) + " equivalen a $" + num(res, 0) + " de " + nombreMes(hasta) + ". ";
-      if (desde === hasta) txt = "Elige dos meses distintos para comparar.";
-      else if (hasta > desde) txt += "Los precios subieron " + num(cambio, 1) + " % en ese período.";
-      else txt += "Los precios eran " + num(Math.abs(cambio), 1) + " % más bajos.";
-      var pedidoDesde = da.value + "-" + dm.value, pedidoHasta = ha.value + "-" + hm.value;
-      var aviso = (pedidoDesde > ultimo || pedidoHasta > ultimo)
-        ? " Como aún no hay datos después de " + nombreMes(ultimo) + ", se usó ese mes."
-        : (pedidoDesde < primero || pedidoHasta < primero ? " Los datos parten en " + nombreMes(primero) + "." : "");
-      $("calc-resultado").querySelector(".dt-calc-texto").textContent = txt + aviso;
-    }
-    monto.addEventListener("input", function () {
-      var v = leerMonto();
-      var pos = monto.value.length - monto.selectionStart;
-      monto.value = v ? num(v, 0) : "";
-      monto.setSelectionRange(Math.max(0, monto.value.length - pos), Math.max(0, monto.value.length - pos));
-      calcular();
-    });
-    [dm, da, hm, ha].forEach(function (s) { s.addEventListener("change", calcular); });
-    $("dt-calc").addEventListener("submit", function (e) { e.preventDefault(); });
-    calcular();
-  }
-
   /* ---------- Descargas (CSV y Excel, del período elegido) ---------- */
   var COLUMNAS = [
     ["inflacion", "Inflación anual (%)"],
@@ -532,7 +477,6 @@
       clearTimeout(t); t = setTimeout(todo, 120);
     });
 
-    calculadora(D.ipc);
   }
 
   fetch("datos/economia.json", { credentials: "same-origin" })

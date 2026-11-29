@@ -112,5 +112,37 @@ const salida = {
 
 await mkdir(new URL("datos/", RAIZ), { recursive: true });
 await writeFile(ARCHIVO, JSON.stringify(salida));
+
+/* ---------- Calculadora de inflación: números escritos en la página ----------
+   Para que Google lea la tabla de ejemplos y el último mes sin ejecutar
+   JavaScript, se escriben directo en calculadora-inflacion.html. */
+try {
+  const PAGINA = new URL("calculadora-inflacion.html", RAIZ);
+  let html = await readFile(PAGINA, "utf8");
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const nombre = (mm) => MESES[+mm.slice(5) - 1] + " " + mm.slice(0, 4);
+  const indice = {}; let f = 1;
+  for (const [mm, v] of ipc) { if (mm < "1976-01") continue; f *= 1 + v / 100; indice[mm] = f; }
+  const ultimoMes = Object.keys(indice).sort().at(-1);
+  const pesos = (x) => "$" + Math.round(x).toLocaleString("es-CL");
+  const pct = (x) => x.toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+  const años = [1980, 1990, 2000, 2005, 2010, 2015, 2018, 2020, 2022, 2024, +ultimoMes.slice(0, 4)]
+    .filter((a, i, arr) => arr.indexOf(a) === i && indice[`${a}-01`] && `${a}-01` < ultimoMes);
+  const filas = años.map((a) => {
+    const factor = indice[ultimoMes] / indice[`${a}-01`];
+    return `              <tr><td><a href="calculadora-inflacion.html?monto=100000&amp;desde=${a}-01&amp;hasta=${ultimoMes}">enero ${a}</a></td><td>${pesos(100000 * factor)}</td><td>${pct((factor - 1) * 100)}</td></tr>`;
+  }).join("\n");
+  const poner = (marca, texto) => {
+    const re = new RegExp(`(<!-- ${marca} -->)[\\s\\S]*?(<!-- /${marca} -->)`);
+    html = html.replace(re, (_, abre, cierra) => abre + texto + cierra);   // función: los "$" del texto no se interpretan
+  };
+  poner("ULTIMO-MES", nombre(ultimoMes));
+  poner("ULTIMO-MES-2", nombre(ultimoMes));
+  poner("TABLA-EJEMPLOS", "\n" + filas + "\n");
+  await writeFile(PAGINA, html);
+  console.log(`Calculadora: tabla actualizada a ${nombre(ultimoMes)}`);
+} catch (e) {
+  console.warn("No se pudo actualizar la página de la calculadora:", e.message);
+}
 const calc = ipc.filter((x) => x[2] === "uf").map((x) => x[0]);
 console.log(`IPC hasta ${ipc.at(-1)[0]}${calc.length ? ` (calculado desde la UF: ${calc[0]} a ${calc.at(-1)})` : ""}`);
