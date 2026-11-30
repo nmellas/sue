@@ -47,6 +47,8 @@ jobs:
       # Indicadores económicos para datos.html (si mindicador.cl falla, se
       # mantienen los datos anteriores y el resto sigue igual)
       - name: Actualizar datos económicos
+        timeout-minutes: 8
+        continue-on-error: true
         run: node scripts/datos-economicos.mjs || echo "No se pudieron actualizar los datos económicos."
       - name: Copiar fotos y generar páginas
         run: |

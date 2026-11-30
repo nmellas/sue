@@ -29,7 +29,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function serie(indicador, año) {
   for (let intento = 1; intento <= 3; intento++) {
     try {
-      const r = await fetch(`https://mindicador.cl/api/${indicador}/${año}`, { headers: { "User-Agent": "sue-datos/1.0" } });
+      const r = await fetch(`https://mindicador.cl/api/${indicador}/${año}`, { headers: { "User-Agent": "sue-datos/1.0" }, signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
       return (j.serie || []).map((p) => [p.fecha.slice(0, 10), p.valor]);
@@ -44,12 +44,16 @@ let previo = null;
 try { previo = JSON.parse(await readFile(ARCHIVO, "utf8")); } catch { previo = null; }
 
 /* ---------- Descarga: datos diarios agrupados por mes ---------- */
-const bruto = {};   // { indicador: { "AAAA-MM": [[fecha, valor], ...] } }
+const bruto = {};
+let fallasSeguidas = 0;   // { indicador: { "AAAA-MM": [[fecha, valor], ...] } }
 for (const ind of Object.keys(INICIO)) {
   bruto[ind] = {};
   const desde = previo ? Math.max(INICIO[ind], AÑO - 1) : INICIO[ind];
   for (let año = desde; año <= AÑO; año++) {
+    // Si la fuente ya falló varias veces seguidas, no se insiste (se mantienen los datos anteriores)
+    if (fallasSeguidas >= 3) { console.warn(`  ${ind}: mindicador.cl no responde, se omite`); break; }
     const s = await serie(ind, año);
+    fallasSeguidas = s ? 0 : fallasSeguidas + 1;
     if (s) for (const p of s) (bruto[ind][p[0].slice(0, 7)] = bruto[ind][p[0].slice(0, 7)] || []).push(p);
     await espera(150);
   }
@@ -171,6 +175,7 @@ const diaMenos = (iso, n) => new Date(Date.parse(iso) - n * 864e5).toISOString()
 const desdeUF = diaMenos(hoyISO, 400);
 const ufMapa = new Map((convPrevio.uf || []).filter((x) => x[0] >= desdeUF));
 for (const p of Object.values(bruto.uf).flat()) if (p[0] >= desdeUF) ufMapa.set(p[0], p[1]);
+if (!ufMapa.size && salida.ultimo.uf) ufMapa.set(salida.ultimo.uf.fecha, salida.ultimo.uf.valor);   // respaldo mínimo
 const utmMapa = new Map(convPrevio.utm || []);
 for (const [mm, d] of Object.entries(bruto.utm)) utmMapa.set(mm, d[0][1]);
 
@@ -180,7 +185,7 @@ const euroHoy = ultimoReal("euro", convPrevio.euro);
 
 let divisas = convPrevio.divisas || {}, divisasFecha = convPrevio.divisasFecha || null;
 try {
-  const r = await fetch("https://open.er-api.com/v6/latest/USD");
+  const r = await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) });
   const j = await r.json();
   if (j.result !== "success") throw new Error(j["error-type"] || "sin datos");
   const nuevas = {};
