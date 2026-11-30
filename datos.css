@@ -323,3 +323,7 @@ font-size:20px;cursor:pointer;display:grid;place-items:center;transition:backgro
 .dt-herramientas{margin:8px 0 0;font-family:var(--font-mono);font-size:13px;color:#7a6f66;}
 .dt-herramientas a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 .dt-herramientas a:hover{color:var(--brick-dark);}
+/* Fuentes y metodología: separada de la calculadora que va arriba */
+.dt-notas-wrap{padding:56px 0 64px;}
+.dt-notas h2{margin-bottom:.6em;}
+@media (max-width:560px){.dt-notas-wrap{padding:40px 0 48px;}}
