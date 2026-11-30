@@ -983,3 +983,8 @@ color:var(--ink-soft);white-space:pre-wrap;
 @media (min-width:1061px){
   .nav-links a.nav-evento{margin-right:22px;}
 }
+
+/* Banner de foto a todo el ancho (Quiénes somos). Se recorta por arriba antes que por abajo */
+.banner-foto{margin:0;width:100%;height:clamp(200px,30vw,500px);overflow:hidden;background:#2a1a12;}
+.banner-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 88%;}
+.page-head + .banner-foto{margin-top:0;}
