@@ -26,34 +26,44 @@ const INICIO = { ipc: 1976, uf: 1977, tpm: 2005, dolar: 2000, libra_cobre: 2012,
   utm: AÑO - 1, euro: AÑO - 1 };   // UTM y euro: solo para los conversores
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+// Fuentes con el mismo formato (las dos replican al Banco Central, INE y SII).
+// Se usa mindicador.cl; si no responde, findic.cl. Si una fuente falla 3 veces
+// seguidas, se deja de consultar en esta ejecución.
+const FUENTES = [
+  { nombre: "mindicador.cl", url: (i, a) => `https://mindicador.cl/api/${i}/${a}`, fallas: 0 },
+  { nombre: "findic.cl", url: (i, a) => `https://findic.cl/api/${i}/${a}`, fallas: 0 },
+];
 async function serie(indicador, año) {
-  for (let intento = 1; intento <= 3; intento++) {
-    try {
-      const r = await fetch(`https://mindicador.cl/api/${indicador}/${año}`, { headers: { "User-Agent": "sue-datos/1.0" }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const j = await r.json();
-      return (j.serie || []).map((p) => [p.fecha.slice(0, 10), p.valor]);
-    } catch (e) {
-      if (intento === 3) { console.warn(`  ${indicador} ${año}: ${e.message}`); return null; }
-      await espera(1500 * intento);
+  for (const f of FUENTES) {
+    if (f.fallas >= 3) continue;
+    for (let intento = 1; intento <= 2; intento++) {
+      try {
+        const r = await fetch(f.url(indicador, año), { headers: { "User-Agent": "sue-datos/1.0" }, signal: AbortSignal.timeout(20000) });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const j = await r.json();
+        f.fallas = 0;
+        return (j.serie || []).map((p) => [p.fecha.slice(0, 10), p.valor]);
+      } catch (e) {
+        if (intento === 2) { f.fallas++; console.warn(`  ${indicador} ${año} (${f.nombre}): ${e.message}`); }
+        else await espera(1500);
+      }
     }
   }
+  return null;
 }
 
 let previo = null;
 try { previo = JSON.parse(await readFile(ARCHIVO, "utf8")); } catch { previo = null; }
 
 /* ---------- Descarga: datos diarios agrupados por mes ---------- */
-const bruto = {};
-let fallasSeguidas = 0;   // { indicador: { "AAAA-MM": [[fecha, valor], ...] } }
+const bruto = {};   // { indicador: { "AAAA-MM": [[fecha, valor], ...] } }
 for (const ind of Object.keys(INICIO)) {
   bruto[ind] = {};
   const desde = previo ? Math.max(INICIO[ind], AÑO - 1) : INICIO[ind];
   for (let año = desde; año <= AÑO; año++) {
-    // Si la fuente ya falló varias veces seguidas, no se insiste (se mantienen los datos anteriores)
-    if (fallasSeguidas >= 3) { console.warn(`  ${ind}: mindicador.cl no responde, se omite`); break; }
+    // Si ninguna fuente responde, no se insiste (se mantienen los datos anteriores)
+    if (FUENTES.every((f) => f.fallas >= 3)) { console.warn(`  ${ind}: ninguna fuente responde, se omite`); break; }
     const s = await serie(ind, año);
-    fallasSeguidas = s ? 0 : fallasSeguidas + 1;
     if (s) for (const p of s) (bruto[ind][p[0].slice(0, 7)] = bruto[ind][p[0].slice(0, 7)] || []).push(p);
     await espera(150);
   }
@@ -100,7 +110,7 @@ function ultimoDia(ind, anterior) {
 const prom = (dec) => (d) => r(d.reduce((s, p) => s + p[1], 0) / d.length, dec);
 const salida = {
   actualizado: HOY.toISOString(),
-  fuente: "Banco Central de Chile e INE, vía mindicador.cl",
+  fuente: "Banco Central de Chile e INE, vía mindicador.cl y findic.cl",
   ipc,                                                                     // [mes, variación % mensual, "oficial" | "uf"]
   tpm: unir(previo?.tpm, porMes("tpm", (d) => r(d.at(-1)[1], 2))),         // % al cierre de cada mes
   dolar: unir(previo?.dolar, porMes("dolar", prom(2))),                    // $ promedio mensual
@@ -176,6 +186,30 @@ const desdeUF = diaMenos(hoyISO, 400);
 const ufMapa = new Map((convPrevio.uf || []).filter((x) => x[0] >= desdeUF));
 for (const p of Object.values(bruto.uf).flat()) if (p[0] >= desdeUF) ufMapa.set(p[0], p[1]);
 if (!ufMapa.size && salida.ultimo.uf) ufMapa.set(salida.ultimo.uf.fecha, salida.ultimo.uf.valor);   // respaldo mínimo
+
+// UF de los próximos días: si la fuente no trae los valores ya publicados
+// por el Banco Central (hasta el 9 del mes siguiente), se calculan con la
+// fórmula oficial: del día 10 de un mes al 9 del siguiente, la UF crece cada
+// día en (1 + IPC del mes anterior)^(1/días del período). Verificado: coincide
+// al centavo con los valores publicados.
+{
+  const ipcMapa = new Map(ipc.map((x) => [x[0], x[1]]));
+  const fechas = [...ufMapa.keys()].sort();
+  const ultima = fechas.at(-1);
+  if (ultima) {
+    const mesBase = +ultima.slice(8, 10) >= 9 ? ultima.slice(0, 7) : mesSig(ultima.slice(0, 7), -1);
+    const base = `${mesBase}-09`, fin = `${mesSig(mesBase, 1)}-09`;
+    const ipcMes = ipcMapa.get(mesSig(mesBase, -1));
+    if (ufMapa.has(base) && ipcMes != null) {
+      const D = Math.round((Date.parse(fin) - Date.parse(base)) / 864e5);
+      const f = Math.pow(1 + ipcMes / 100, 1 / D);
+      for (let k = 1; k <= D; k++) {
+        const dia = new Date(Date.parse(base) + k * 864e5).toISOString().slice(0, 10);
+        if (!ufMapa.has(dia)) ufMapa.set(dia, Math.round(ufMapa.get(base) * Math.pow(f, k) * 100) / 100);
+      }
+    }
+  }
+}
 const utmMapa = new Map(convPrevio.utm || []);
 for (const [mm, d] of Object.entries(bruto.utm)) utmMapa.set(mm, d[0][1]);
 
