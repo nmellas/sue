@@ -22,7 +22,8 @@ const AÑO = HOY.getFullYear();
 const hoyISO = new Date(HOY.getTime() - 3 * 3600e3).toISOString().slice(0, 10);   // hora de Chile aprox.
 
 // Desde qué año pedir cada serie la primera vez
-const INICIO = { ipc: 1976, uf: 1977, tpm: 2005, dolar: 2000, libra_cobre: 2012, imacec: 2005, tasa_desempleo: 2010 };
+const INICIO = { ipc: 1976, uf: 1977, tpm: 2005, dolar: 2000, libra_cobre: 2012, imacec: 2005, tasa_desempleo: 2010,
+  utm: AÑO - 1, euro: AÑO - 1 };   // UTM y euro: solo para los conversores
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 async function serie(indicador, año) {
@@ -146,3 +147,114 @@ try {
 }
 const calc = ipc.filter((x) => x[2] === "uf").map((x) => x[0]);
 console.log(`IPC hasta ${ipc.at(-1)[0]}${calc.length ? ` (calculado desde la UF: ${calc[0]} a ${calc.at(-1)})` : ""}`);
+
+/* ==========================================================================
+   Conversores (conversor-divisas.html y conversor-uf-utm.html)
+   datos/conversion.json: UF diaria (último año y los días ya publicados),
+   UTM mensual, dólar y euro observados, y otras divisas cruzadas con el dólar
+   observado (tipos de cambio de ExchangeRate-API, gratis, con atribución).
+   Si alguna fuente falla, se mantiene lo que había.
+   ========================================================================== */
+const CONV = new URL("datos/conversion.json", RAIZ);
+let convPrevio = {};
+try { convPrevio = JSON.parse(await readFile(CONV, "utf8")); } catch { convPrevio = {}; }
+
+const DIVISAS = {
+  USD: "Dólar estadounidense", EUR: "Euro", ARS: "Peso argentino", BRL: "Real brasileño",
+  PEN: "Sol peruano", COP: "Peso colombiano", MXN: "Peso mexicano", BOB: "Boliviano",
+  UYU: "Peso uruguayo", PYG: "Guaraní paraguayo", GBP: "Libra esterlina", CHF: "Franco suizo",
+  CAD: "Dólar canadiense", AUD: "Dólar australiano", CNY: "Yuan chino", JPY: "Yen japonés",
+  KRW: "Won surcoreano", INR: "Rupia india",
+};
+
+const diaMenos = (iso, n) => new Date(Date.parse(iso) - n * 864e5).toISOString().slice(0, 10);
+const desdeUF = diaMenos(hoyISO, 400);
+const ufMapa = new Map((convPrevio.uf || []).filter((x) => x[0] >= desdeUF));
+for (const p of Object.values(bruto.uf).flat()) if (p[0] >= desdeUF) ufMapa.set(p[0], p[1]);
+const utmMapa = new Map(convPrevio.utm || []);
+for (const [mm, d] of Object.entries(bruto.utm)) utmMapa.set(mm, d[0][1]);
+
+const ultimoReal = (ind, ant) => ultimoDia(ind, ant);
+const dolarHoy = ultimoReal("dolar", convPrevio.dolar || salida.ultimo.dolar);
+const euroHoy = ultimoReal("euro", convPrevio.euro);
+
+let divisas = convPrevio.divisas || {}, divisasFecha = convPrevio.divisasFecha || null;
+try {
+  const r = await fetch("https://open.er-api.com/v6/latest/USD");
+  const j = await r.json();
+  if (j.result !== "success") throw new Error(j["error-type"] || "sin datos");
+  const nuevas = {};
+  for (const [cod, nombre] of Object.entries(DIVISAS)) {
+    let clp = null, fuente = "ExchangeRate-API, cruzado con el dólar observado";
+    if (cod === "USD" && dolarHoy) { clp = dolarHoy.valor; fuente = "Dólar observado, Banco Central de Chile"; }
+    else if (cod === "EUR" && euroHoy) { clp = euroHoy.valor; fuente = "Euro, Banco Central de Chile"; }
+    else if (j.rates[cod] && dolarHoy) clp = dolarHoy.valor / j.rates[cod];
+    if (clp) nuevas[cod] = { nombre, clp: Number(clp.toPrecision(8)), fuente };
+  }
+  divisas = nuevas;
+  divisasFecha = new Date(j.time_last_update_unix * 1000).toISOString().slice(0, 10);
+} catch (e) {
+  console.warn("Divisas internacionales: se mantienen las anteriores (" + e.message + ")");
+}
+
+const conversion = {
+  actualizado: HOY.toISOString(),
+  hoy: hoyISO,
+  uf: [...ufMapa].sort((a, b) => (a[0] < b[0] ? -1 : 1)),
+  utm: [...utmMapa].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-36),
+  dolar: dolarHoy, euro: euroHoy,
+  divisas, divisasFecha,
+  fuentes: "UF, UTM, dólar y euro: Banco Central de Chile y SII vía mindicador.cl. Otras divisas: ExchangeRate-API (exchangerate-api.com), cruzadas con el dólar observado.",
+};
+await writeFile(CONV, JSON.stringify(conversion));
+console.log(`Conversión: UF ${conversion.uf.length} días, UTM ${conversion.utm.length} meses, ${Object.keys(divisas).length} divisas`);
+
+/* ---------- Valores escritos en las páginas de los conversores (para Google) ---------- */
+{
+  const MESES_N = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const fechaLarga = (iso) => `${+iso.slice(8, 10)} de ${MESES_N[+iso.slice(5, 7) - 1]} de ${iso.slice(0, 4)}`;
+  const mesLargo = (mm) => `${MESES_N[+mm.slice(5, 7) - 1]} de ${mm.slice(0, 4)}`;
+  const clp = (x, d = 2) => "$" + x.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const numF = (x, d) => x.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  async function rellenar(archivo, marcas, descripcion) {
+    const url = new URL(archivo, RAIZ);
+    let html;
+    try { html = await readFile(url, "utf8"); } catch { return; }
+    for (const [marca, texto] of Object.entries(marcas)) {
+      const re = new RegExp(`(<!-- ${marca} -->)[\\s\\S]*?(<!-- /${marca} -->)`, "g");
+      html = html.replace(re, (_, a, b) => a + texto + b);
+    }
+    if (descripcion) html = html.replace(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + esc(descripcion).replace(/"/g, "&quot;") + b);
+    await writeFile(url, html);
+  }
+
+  const ufHoy = conversion.uf.filter((x) => x[0] <= hoyISO).at(-1);
+  const mesHoy = hoyISO.slice(0, 7);
+  const utmHoy = conversion.utm.filter((x) => x[0] <= mesHoy).at(-1);
+  const d = conversion.divisas;
+
+  if (ufHoy && utmHoy) {
+    const proximos = conversion.uf.filter((x) => x[0] >= hoyISO).slice(0, 40);
+    const filasUF = proximos.map((x) => `              <tr><td>${fechaLarga(x[0])}</td><td>${clp(x[1])}</td></tr>`).join("\n");
+    const filasUTM = conversion.utm.slice(-12).reverse().map((x) =>
+      `              <tr><td>${mesLargo(x[0])}</td><td>${clp(x[1], 0)}</td><td>${clp(x[1] * 12, 0)}</td></tr>`).join("\n");
+    await rellenar("conversor-uf-utm.html", {
+      "UF-HOY": clp(ufHoy[1]), "UF-FECHA": fechaLarga(ufHoy[0]),
+      "UTM-HOY": clp(utmHoy[1], 0), "UTA-HOY": clp(utmHoy[1] * 12, 0), "UTM-MES": mesLargo(utmHoy[0]),
+      "DOLAR-HOY": d.USD ? clp(d.USD.clp) : "—",
+      "TABLA-UF": "\n" + filasUF + "\n", "TABLA-UTM": "\n" + filasUTM + "\n",
+    }, `Valor UF hoy (${fechaLarga(ufHoy[0])}): ${clp(ufHoy[1])}. UTM ${mesLargo(utmHoy[0])}: ${clp(utmHoy[1], 0)}. Convierte UF, UTM y UTA a pesos y a dólares, con los valores oficiales actualizados cada día.`);
+  }
+  if (d.USD) {
+    const filasDiv = Object.entries(d).map(([cod, x]) =>
+      `              <tr><td><span class="conv-cod">${cod}</span> ${esc(x.nombre)}</td><td>${clp(x.clp, x.clp < 1 ? 4 : 2)}</td><td>${numF(1000 / x.clp, 1000 / x.clp < 1 ? 4 : 2)}</td></tr>`).join("\n");
+    await rellenar("conversor-divisas.html", {
+      "DOLAR-HOY": clp(d.USD.clp), "EURO-HOY": d.EUR ? clp(d.EUR.clp) : "—",
+      "DIVISAS-FECHA": fechaLarga(conversion.dolar?.fecha || hoyISO),
+      "UF-HOY": ufHoy ? clp(ufHoy[1]) : "—",
+      "TABLA-DIVISAS": "\n" + filasDiv + "\n",
+    }, `Conversor de divisas a peso chileno: dólar hoy ${clp(d.USD.clp)}${d.EUR ? `, euro ${clp(d.EUR.clp)}` : ""}. Convierte dólares, euros, pesos argentinos, reales y más a pesos chilenos, y también a UF y UTM.`);
+  }
+  console.log("Conversores: valores escritos en las páginas");
+}

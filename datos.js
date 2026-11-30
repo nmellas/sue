@@ -231,7 +231,7 @@
       ["#inflacion", "Inflación anual", fmt(CONFIG.inflacion, inf[1]), "a " + nombreMes(inf[0], true)],
       ["#tpm", "TPM", fmt(CONFIG.tpm, u.tpm.valor, 2), "Banco Central"],
       ["#dolar", "Dólar observado", "$" + num(u.dolar.valor, 2), nombreFecha(u.dolar.fecha)],
-      ["#calculadora", "UF", "$" + num(u.uf.valor, 2), nombreFecha(u.uf.fecha)],
+      ["conversor-uf-utm.html", "UF", "$" + num(u.uf.valor, 2), nombreFecha(u.uf.fecha)],
       ["#cobre", "Cobre", "US$" + num(u.cobre.valor, 2) + "/lb", nombreFecha(u.cobre.fecha)],
       ["#desempleo", "Desempleo", fmt(CONFIG.desempleo, des[1]), "trimestre a " + nombreMes(des[0], true)]
     ];
