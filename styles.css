@@ -3,7 +3,7 @@
   Sistema: papel de gráfico + tinta de sello + datos en mono
   ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 :root{
 --ink:        #bf0d1f; /* Rojo principal (extraído de Canva) */
 --ink-soft:   #960f1b; /* Tono medio/oscuro para contraste y jerarquía */
@@ -18,9 +18,9 @@
 --white:      #fbfbf6;
 --negroclaro: #111111;
 
---font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+--font-display: 'Montserrat', sans-serif;
 --font-body: 'IBM Plex Sans', sans-serif;
---font-mono: 'IBM Plex Mono', ui-monospace, monospace; /* etiquetas, menú, botones y datos (antes IBM Plex Mono) */
+--font-mono: 'Montserrat', sans-serif; /* etiquetas, menú, botones y datos (antes IBM Plex Mono) */
 --font-code: ui-monospace, SFMono-Regular, Menlo, monospace; /* solo para código dentro de artículos */
 
 --radius: 4px;
@@ -71,7 +71,7 @@ min-height: 90px; /* Asegura suficiente espacio vertical para el logo grande */
 
 img{max-width:100%;display:block;}
 a{color:inherit;}
-h1,h2,h3,h4{font-family:var(--font-display);font-stretch:92%;margin:0 0 .4em;font-weight:750;letter-spacing:-0.025em;color:var(--negroclaro);}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .4em;font-weight:700;letter-spacing:-0.02em;color:var(--negroclaro);}
 p{margin:0 0 1em;color:var(--ink-soft);font-family:var(--font-body);}
 .container{max-width:var(--container);margin:0 auto;padding:0 28px;}
 
@@ -245,9 +245,9 @@ display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;
 position:relative;z-index:1;
 }
 .hero h1{
-font-size:clamp(40px, 6.2vw, 84px);
-font-weight:850;font-stretch:78%;
-line-height:.94;letter-spacing:-0.035em;text-transform:uppercase;
+font-size:clamp(36px, 4.8vw, 64px);
+font-weight:800;
+line-height:1.04;letter-spacing:-0.03em;
 color:var(--negroclaro);
 margin-bottom:.35em;
 }
