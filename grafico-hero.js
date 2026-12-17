@@ -29,9 +29,9 @@
 
   /* ---------- Piezas comunes (mismo estilo del gráfico de oferta y demanda) ---------- */
   var AZUL = "#172340", ROJO = "#a83b2c", ORO = "#b98a1f", TEXTO = "#3d4a63", GRIS = "#8a8f9c";
-  var FUENTE = 'font-family="Montserrat"';
+  var FUENTE = 'font-family="IBM Plex Mono"';
   function txt(x, y, t, color, extra) { return '<text x="' + x + '" y="' + y + '" ' + FUENTE + ' font-size="11" fill="' + (color || TEXTO) + '"' + (extra || "") + ">" + t + "</text>"; }
-  function letra(x, y, t) { return '<text x="' + x + '" y="' + y + '" font-family="Fraunces" font-style="italic" font-size="16" fill="' + AZUL + '">' + t + "</text>"; }
+  function letra(x, y, t) { return '<text x="' + x + '" y="' + y + '" font-family="Archivo" font-weight="800" font-size="16" fill="' + AZUL + '">' + t + "</text>"; }
   function punto(x, y, relleno) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + (relleno === false ? "#fbfbf6" : AZUL) + '" stroke="' + AZUL + '" stroke-width="1.5"/>'; }
   function guia(x1, y1, x2, y2) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + AZUL + '" stroke-width="1" stroke-dasharray="3 4"/>'; }
   function curva(d, color, extra) { // pathLength=420 hace que la animación de trazado funcione con cualquier largo
