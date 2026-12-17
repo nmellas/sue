@@ -249,6 +249,7 @@ line-height:1.05;
 margin-bottom:.3em;
 }
 .hero h1{text-wrap:pretty;}
+@media (max-width:360px){.hero h1{font-size:30px;}}
 .hero h1 .rojo{color:var(--brick);}
 .hero h1 em{
 font-style:italic;color:var(--brick);font-weight:500;
