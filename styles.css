@@ -258,6 +258,7 @@ font-style:italic;color:var(--brick);font-weight:500;
 .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin-top:auto;}
 .hero-actions .btn{justify-content:center;text-align:center;}
 .hero-actions .lbl-short{display:none;}
+.hero-actions .btn-ancho{grid-column:1 / -1;}
 /* Computador: los botones terminan a la misma altura que el gráfico */
 .hero-grid{align-items:stretch;}
 .hero-grid > div:first-child{display:flex;flex-direction:column;}
