@@ -270,16 +270,11 @@ font-style:italic;color:var(--brick);font-weight:500;
   .hero-actions .lbl-short{display:inline;}
 }
 
-.chart-frame{
-background:var(--white);
-border:1.5px solid var(--ink);
-border-radius:6px;
-padding:18px 18px 10px;
-}
+.chart-frame{padding:0;} /* sin recuadro: el gráfico va suelto, como los logos */
 .chart-frame .cap{
 display:flex;justify-content:space-between;
-font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);
-margin-top:6px;letter-spacing:.02em;
+font-family:var(--font-mono);font-size:11px;color:var(--negroclaro);
+margin-top:10px;letter-spacing:.02em;
 }
 
 @media (max-width:900px){
