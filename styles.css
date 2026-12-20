@@ -518,20 +518,20 @@ transition:border-color .15s ease;
 /* ============ ORGANIZACIONES Y ESTATUTOS (quienes somos) ============ */
 .org-logos{
 list-style:none;margin:0;padding:0;
-display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;
+display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 40px;align-items:center;
 }
 .org-logos a{
 display:flex;align-items:center;justify-content:center;
-height:140px;padding:28px 32px;
-background:var(--white);border:1px solid var(--line);border-radius:6px;
-transition:border-color .15s ease;
+min-height:120px;
+transition:opacity .15s ease;
 }
-.org-logos a:hover{border-color:var(--ink);}
-/* Todos los logos ocupan la misma caja: los anchos llenan el ancho,
-   los altos o cuadrados llenan el alto, sin deformarse */
-.org-logos img{
-width:100%;max-width:190px;height:72px;
-object-fit:contain;object-position:center;
+.org-logos a:hover{opacity:.6;}
+/* Cada logo lleva su ancho en el HTML para que todos pesen visualmente lo mismo */
+.org-logos img{max-width:100%;height:auto;}
+/* Celular: cinco en una fila serían ilegibles; van 2 por fila y el último centrado */
+@media (max-width:700px){
+.org-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;}
+.org-logos li:last-child:nth-child(odd){grid-column:1 / -1;}
 }
 
 .doc-teaser{
