@@ -262,20 +262,17 @@ font-style:italic;color:var(--brick);font-weight:500;
 /* Computador: los botones terminan a la misma altura que el gráfico */
 .hero-grid{align-items:stretch;}
 .hero-grid > div:first-child{display:flex;flex-direction:column;}
-.hero-grid{grid-template-columns:1fr 1.12fr;gap:40px;}
-.hero-grid > .chart-frame{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin-left:24px;}@media (max-width:700px){
+.hero-grid{grid-template-columns:1fr 1.25fr;gap:40px;}
+.hero-grid > .chart-frame{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin-left:0;}
+@media (max-width:700px){
   .hero-actions{gap:8px;max-width:340px;}
   .hero-actions .btn{font-size:13px;padding:13px 8px;letter-spacing:.02em;}
   .hero-actions .lbl-full{display:none;}
   .hero-actions .lbl-short{display:inline;}
 }
 
-.chart-frame{
-background:var(--white);
-border:1.5px solid var(--ink);
-border-radius:6px;
-padding:18px 18px 10px;
-}
+.chart-frame{padding:0;} /* sin cuadrado: el gráfico va suelto sobre el fondo */
+.chart-frame svg{display:block;width:100%;height:auto;}
 .chart-frame .cap{
 display:flex;justify-content:space-between;
 font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);

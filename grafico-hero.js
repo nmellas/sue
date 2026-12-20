@@ -40,7 +40,7 @@
   function trazo(d, color, relleno) { return '<path d="' + d + '" fill="' + (relleno || "none") + '" stroke="' + color + '" stroke-width="1.5" stroke-dasharray="6 5"/>'; }
   function poli(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" "); }
   function marco(titulo, ejeY, ejeX, xEjeX, cuerpo) {
-    return '<svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chartTitle"><title id="chartTitle">' + titulo + "</title>" +
+    return '<svg viewBox="0 0 380 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chartTitle"><title id="chartTitle">' + titulo + "</title>" +
       '<line x1="40" y1="20" x2="40" y2="260" stroke="' + AZUL + '" stroke-width="1.5"/>' +
       '<line x1="40" y1="260" x2="360" y2="260" stroke="' + AZUL + '" stroke-width="1.5"/>' +
       txt(2, 14, ejeY) + txt(xEjeX, 278, ejeX) + cuerpo + "</svg>";
