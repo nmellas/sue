@@ -27,34 +27,23 @@
   }
   if (typeof document === "undefined") { if (typeof module !== "undefined") module.exports = { elegirId: elegirId, PESOS: PESOS }; return; }
 
-  /* ---------- Piezas comunes (mismo estilo del gráfico de oferta y demanda) ----------
-     Un solo color, como los logos de "Quiénes somos", con trazo fino: el área
-     clave va maciza y las demás con una trama de líneas. Los cortes son una máscara: todo lo que va en
-     "cortes" se dibuja en negro y abre un espacio en el área rellena. */
-  var TINTA = "#111111", PAPEL = "#FFFAF2";
-  function txt(x, y, t, extra, color) { return '<text x="' + x + '" y="' + y + '" font-family="Montserrat" font-weight="500" font-size="11.5" fill="' + (color || TINTA) + '"' + (extra || "") + ">" + t + "</text>"; }
-  function letra(x, y, t, color) { return '<text x="' + x + '" y="' + y + '" font-family="Fraunces" font-weight="500" font-size="18" fill="' + (color || TINTA) + '">' + t + "</text>"; }
-  function f(n) { return n.toFixed(1); }
-  function punto(x, y) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="4.5" fill="' + TINTA + '"/>'; }
-  function hoyo(x, y, r) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + (r || 9) + '" fill="#000"/>'; }
-  function curva(d) { // pathLength=420 hace que la animación de trazado funcione con cualquier largo
-    return '<path class="curve" pathLength="420" d="' + d + '" fill="none" stroke="' + TINTA + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  /* ---------- Piezas comunes (mismo estilo del gráfico de oferta y demanda) ---------- */
+  var AZUL = "#172340", ROJO = "#a83b2c", ORO = "#b98a1f", TEXTO = "#3d4a63", GRIS = "#8a8f9c";
+  var FUENTE = 'font-family="Montserrat"';
+  function txt(x, y, t, color, extra) { return '<text x="' + x + '" y="' + y + '" ' + FUENTE + ' font-size="11" fill="' + (color || TEXTO) + '"' + (extra || "") + ">" + t + "</text>"; }
+  function letra(x, y, t) { return '<text x="' + x + '" y="' + y + '" font-family="Fraunces" font-style="italic" font-size="16" fill="' + AZUL + '">' + t + "</text>"; }
+  function punto(x, y, relleno) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + (relleno === false ? "#fbfbf6" : AZUL) + '" stroke="' + AZUL + '" stroke-width="1.5"/>'; }
+  function guia(x1, y1, x2, y2) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + AZUL + '" stroke-width="1" stroke-dasharray="3 4"/>'; }
+  function curva(d, color, extra) { // pathLength=420 hace que la animación de trazado funcione con cualquier largo
+    return '<path class="curve" pathLength="420" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"' + (extra || "") + "/>";
   }
-  function corte(d, ancho) { return '<path d="' + d + '" fill="none" stroke="#000" stroke-width="' + (ancho || 10) + '" stroke-linejoin="round"/>'; }
-  function trazo(d) { return '<path d="' + d + '" fill="none" stroke="' + TINTA + '" stroke-width="1.25" stroke-dasharray="5 4"/>'; }
-  function area(d, trama) { return '<path d="' + d + '" fill="' + (trama ? "url(#hgTrama)" : TINTA) + '" mask="url(#hgCortes)"/>'; }
-  function fina(d) { return '<path d="' + d + '" fill="none" stroke="' + TINTA + '" stroke-width="1.5"/>'; }
-  function despeje(x, y, w) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + w + '" height="18" fill="#000"/>'; } // hueco en la trama para una etiqueta
-  function poli(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + f(p[0]) + " " + f(p[1]); }).join(" "); }
-  // o = { titulo, ejeY, ejeX, cortes (en el área), hoyos (en las curvas), areas, curvas, encima }
-  function marco(o) {
-    var blanco = '<rect width="380" height="300" fill="#fff"/>';
-    return '<svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chartTitle"><title id="chartTitle">' + o.titulo + "</title>" +
-      '<defs><pattern id="hgTrama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 0 V 5" stroke="' + TINTA + '" stroke-width="1.5"/></pattern><mask id="hgCortes" maskUnits="userSpaceOnUse" x="0" y="0" width="380" height="300">' + blanco + corte("M 40 20 V 260 H 360", 9) + o.cortes + (o.hoyos || "") + "</mask>" +
-      '<mask id="hgHoyos" maskUnits="userSpaceOnUse" x="0" y="0" width="380" height="300">' + blanco + (o.hoyos || "") + "</mask></defs>" +
-      o.areas + '<g mask="url(#hgHoyos)">' + o.curvas + "</g>" +
-      '<path d="M 40 20 V 260 H 360" fill="none" stroke="' + TINTA + '" stroke-width="1.5"/>' +
-      txt(39, 12, o.ejeY) + txt(360, 281, o.ejeX, ' text-anchor="end"') + o.encima + "</svg>";
+  function trazo(d, color, relleno) { return '<path d="' + d + '" fill="' + (relleno || "none") + '" stroke="' + color + '" stroke-width="1.5" stroke-dasharray="6 5"/>'; }
+  function poli(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" "); }
+  function marco(titulo, ejeY, ejeX, xEjeX, cuerpo) {
+    return '<svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chartTitle"><title id="chartTitle">' + titulo + "</title>" +
+      '<line x1="40" y1="20" x2="40" y2="260" stroke="' + AZUL + '" stroke-width="1.5"/>' +
+      '<line x1="40" y1="260" x2="360" y2="260" stroke="' + AZUL + '" stroke-width="1.5"/>' +
+      txt(2, 14, ejeY) + txt(xEjeX, 278, ejeX) + cuerpo + "</svg>";
   }
 
   /* ---------- 1) Curva de Phillips ---------- */
@@ -62,45 +51,49 @@
     var v = function (u) { return 0.05 + 0.062 / (u - 0.08); };           // inflación (0–1) según desempleo (0–1)
     var X = function (u) { return 40 + 320 * u; }, Y = function (vv) { return 260 - 240 * vv; };
     var pts = []; for (var u = 0.15; u <= 0.951; u += 0.02) pts.push([X(u), Y(v(u))]);
-    var ex = X(0.5), ey = Y(v(0.5)), d = poli(pts), lp = "M " + ex + " 20 V 260";
-    return marco({ titulo: "Curva de Phillips: relación entre inflación y desempleo, con el desempleo natural de largo plazo", ejeY: "Inflación", ejeX: "Desempleo",
-      areas: area("M 40 " + f(ey) + " H " + ex + " V 260 H 40 Z") + area(d + " L" + f(X(0.95)) + " 260 L" + ex + " 260 L" + ex + " " + f(ey) + " L40 " + f(ey) + " L40 " + f(pts[0][1]) + " Z", true),
-      cortes: corte(d) + corte(lp, 9) + corte("M 40 " + f(ey) + " H " + ex, 5), hoyos: hoyo(ex, ey),
-      curvas: curva(d) + fina(lp),
-      encima: punto(ex, ey) + letra(ex + 10, ey - 10, "E") + txt(106, 84, "Corto plazo") + txt(ex + 9, 30, "Largo plazo") + txt(ex, 281, "u*", ' text-anchor="middle"') });
+    var ex = X(0.5), ey = Y(v(0.5));
+    return marco("Curva de Phillips: relación entre inflación y desempleo, con el desempleo natural de largo plazo", "Inflación", "Desempleo", 290,
+      '<line x1="' + ex + '" y1="20" x2="' + ex + '" y2="260" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="6 5"/>' +
+      curva(poli(pts), ROJO) + guia(40, ey, ex, ey) + punto(ex, ey) + letra(ex + 8, ey - 8, "E") +
+      txt(116, 100, "Corto plazo", ROJO) + txt(ex + 8, 38, "Largo plazo", ORO) + txt(ex - 4, 276, "u*", TEXTO, ' text-anchor="end"'));
   }
 
   /* ---------- 2) Frontera de posibilidades de producción ---------- */
   function fpp() {
-    var th = 48 * Math.PI / 180, ex = 40 + 290 * Math.cos(th), ey = 260 - 210 * Math.sin(th);
-    var d = "M 40 50 A 290 210 0 0 1 330 260";
-    return marco({ titulo: "Frontera de posibilidades de producción, con un punto eficiente, uno ineficiente y su desplazamiento por crecimiento", ejeY: "Bien A", ejeX: "Bien B",
-      areas: area("M 40 22 A 318 238 0 0 1 358 260 L 330 260 A 290 210 0 0 0 40 50 Z") + area(d + " L40 260 Z", true),
-      cortes: corte(d) + hoyo(112, 190, 9) + despeje(122, 181, 72) + despeje(ex - 78, ey + 10, 62), hoyos: hoyo(ex, ey),
-      curvas: curva(d),
-      encima: punto(ex, ey) + txt(ex - 20, ey + 23, "Eficiente", ' text-anchor="end"') + punto(112, 190) + txt(124, 194, "Ineficiente") + txt(262, 54, "Crecimiento") });
+    var cx = 40, cy = 260, th = 48 * Math.PI / 180;
+    var ex = cx + 290 * Math.cos(th), ey = cy - 210 * Math.sin(th);
+    return marco("Frontera de posibilidades de producción, con un punto eficiente, uno ineficiente y su desplazamiento por crecimiento", "Bien A", "Bien B", 312,
+      trazo("M 40 25 A 320 235 0 0 1 360 260", ORO) +
+      curva("M 40 50 A 290 210 0 0 1 330 260", ROJO) +
+      punto(ex, ey) + txt(ex - 10, ey + 18, "Eficiente", AZUL, ' text-anchor="end"') +
+      punto(150, 180, false) + txt(160, 196, "Ineficiente", AZUL) +
+      txt(64, 42, "FPP", ROJO) + txt(262, 56, "Crecimiento", ORO));
   }
 
   /* ---------- 3) Curva de Lorenz ---------- */
   function lorenz() {
     var pts = []; for (var t = 0; t <= 1.0001; t += 0.025) pts.push([40 + 320 * t, 260 - 240 * Math.pow(t, 2.3)]);
-    var d = poli(pts), recta = "M 40 260 L 360 20";
-    return marco({ titulo: "Curva de Lorenz: desigualdad del ingreso frente a la línea de igualdad perfecta", ejeY: "% del ingreso", ejeX: "% de la población",
-      areas: area(d + " Z") + area(d + " L360 260 Z", true), cortes: corte(d) + corte(recta, 9) + hoyo(305, 215, 15), curvas: fina(recta) + curva(d),
-      encima: letra(210, 164, "A", PAPEL) + letra(299, 221, "B") +
-        txt(140, 170, "Igualdad perfecta", ' text-anchor="middle" transform="rotate(-36.87 140 170)"') + txt(58, 46, "Gini = A / (A + B)") });
+    var area = "M 40 260 L 360 20 " + pts.slice().reverse().map(function (p) { return "L" + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + " Z";
+    return marco("Curva de Lorenz: desigualdad del ingreso frente a la línea de igualdad perfecta", "% del ingreso", "% de la población", 262,
+      '<path d="' + area + '" fill="' + ORO + '" fill-opacity="0.2"/>' +
+      '<line x1="40" y1="260" x2="360" y2="20" stroke="' + AZUL + '" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5"/>' +
+      curva(poli(pts), ROJO) +
+      letra(258, 128, "A") + letra(246, 226, "B") +
+      '<text x="90" y="215" ' + FUENTE + ' font-size="11" fill="' + TEXTO + '" transform="rotate(-36.87 90 215)">Igualdad perfecta</text>' +
+      txt(196, 250, "Curva de Lorenz", ROJO) + txt(62, 52, "Gini = A / (A + B)"));
   }
 
   /* ---------- 4) Elección del consumidor ---------- */
   function consumidor() {
     var X = function (u) { return 40 + u; }, Y = function (vv) { return 260 - vv; };
     var ind = function (K, u0, u1) { var p = []; for (var u = u0; u <= u1; u += 6) p.push([X(u), Y(K / u)]); p.push([X(u1), Y(K / u1)]); return p; };
-    var ex = X(140), ey = Y(100), d = poli(ind(14000, 62, 280)), recta = "M 40 60 L 320 260";
-    return marco({ titulo: "Elección del consumidor: restricción presupuestaria y curva de indiferencia tangentes en el punto óptimo", ejeY: "Bien Y", ejeX: "Bien X",
-      areas: area("M 40 " + ey + " H " + ex + " V 260 H 40 Z") + area("M 40 60 L " + ex + " " + ey + " H 40 Z M " + ex + " " + ey + " L 320 260 H " + ex + " Z", true),
-      cortes: corte(d) + corte(recta, 9) + corte("M 40 " + ey + " H " + ex + " V 260", 5), hoyos: hoyo(ex, ey),
-      curvas: trazo(poli(ind(22000, 105, 290))) + fina(recta) + curva(d),
-      encima: punto(ex, ey) + letra(ex + 10, ey - 14, "E") + txt(120, 34, "Indiferencia") + txt(56, 215, "Elección óptima", "", PAPEL) + txt(296, 236, "Presupuesto") + txt(262, 140, "Inalcanzable") });
+    var ex = X(140), ey = Y(100);
+    return marco("Elección del consumidor: restricción presupuestaria y curva de indiferencia tangentes en el punto óptimo", "Bien Y", "Bien X", 318,
+      '<path d="' + poli(ind(22000, 105, 290)) + '" fill="none" stroke="' + GRIS + '" stroke-width="1.5" stroke-dasharray="6 5"/>' +
+      '<line class="curve" pathLength="420" x1="40" y1="60" x2="320" y2="260" stroke="' + ORO + '" stroke-width="2.5"/>' +
+      curva(poli(ind(14000, 62, 280)), ROJO) +
+      guia(40, ey, ex, ey) + guia(ex, ey, ex, 260) + punto(ex, ey) + letra(ex + 8, ey - 8, "E") +
+      txt(110, 34, "Indiferencia", ROJO) + txt(46, 138, "Presupuesto", ORO) + txt(262, 128, "Inalcanzable", GRIS));
   }
 
   var GRAFICOS = {
