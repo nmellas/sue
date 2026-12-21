@@ -24,7 +24,7 @@
 /* ---- Escenarios ---- */
 .sim-escenarios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:44px;}
 .sim-esc{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;min-height:150px;
-  background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:6px;padding:16px 16px 14px;color:inherit;font:inherit;
+  background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:2px;padding:16px 16px 14px;color:inherit;font:inherit;
   transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;}
 .sim-esc:hover{border-color:var(--sim-tinta);transform:translateY(-2px);}
 .sim-esc.is-activo{border:1.5px solid var(--sim-rojo);box-shadow:inset 0 3px 0 var(--sim-rojo);background:#fff;}
@@ -39,10 +39,10 @@
 /* ---- Situación inicial ---- */
 .sim-inicio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:22px;}
 .sim-inicio-texto > p{font-size:16px;max-width:52ch;margin:0 0 18px;}
-.sim-partida{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--sim-linea);border:1px solid var(--sim-linea);border-radius:6px;overflow:hidden;}
+.sim-partida{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--sim-linea);border:1px solid var(--sim-linea);border-radius:2px;overflow:hidden;}
 .sim-partida .sim-num{font-size:26px;white-space:nowrap;}
 .sim-reglas{display:grid;gap:12px;padding-top:4px;align-content:start;}
-.sim-regla{display:flex;gap:14px;align-items:flex-start;background:var(--sim-papel2);border-radius:6px;padding:14px 16px;}
+.sim-regla{display:flex;gap:14px;align-items:flex-start;background:var(--sim-papel2);border-radius:2px;padding:14px 16px;}
 .sim-regla span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sim-blanco);border:1px solid var(--sim-linea);display:grid;place-items:center;color:var(--sim-rojo);font-weight:700;}
 .sim-regla p{margin:0;font-size:14px;}
 .sim-regla strong{color:var(--sim-negro);}
@@ -55,13 +55,13 @@
 .sim-juego-cab .eyebrow{margin-bottom:.3em;}
 .sim-juego-esc{font-family:var(--sim-display);font-size:22px;font-weight:600;color:var(--sim-negro);}
 .sim-progreso{display:flex;gap:5px;flex:1;max-width:460px;min-width:140px;}
-.sim-progreso i{flex:1;max-width:28px;height:6px;border-radius:3px;background:var(--sim-papel2);border:1px solid var(--sim-linea);}
+.sim-progreso i{flex:1;max-width:28px;height:6px;border-radius:2px;background:var(--sim-papel2);border:1px solid var(--sim-linea);}
 .sim-progreso i.hecho{background:var(--sim-rojo);border-color:var(--sim-rojo);}
 .sim-progreso i.actual{background:var(--sim-oro);border-color:var(--sim-oro);}
 .sim-juego-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:start;}
 
-.sim-evento{position:relative;background:var(--sim-blanco);border:1px solid var(--sim-linea);border-left:4px solid var(--sim-rojo);border-radius:6px;padding:22px 24px 20px;margin-bottom:20px;}
-.sim-ev-tipo{display:inline-block;font-family:var(--sim-mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--sim-rojo);padding:4px 9px;border-radius:3px;margin-bottom:12px;}
+.sim-evento{position:relative;background:var(--sim-blanco);border:1px solid var(--sim-linea);border-left:4px solid var(--sim-rojo);border-radius:2px;padding:22px 24px 20px;margin-bottom:20px;}
+.sim-ev-tipo{display:inline-block;font-family:var(--sim-mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--sim-rojo);padding:4px 9px;border-radius:2px;margin-bottom:12px;}
 .sim-evento h2{font-size:clamp(21px,2.3vw,26px);line-height:1.2;margin:0 0 .4em;}
 .sim-evento p{margin:0 0 14px;font-size:15px;}
 .sim-pistas{display:flex;flex-wrap:wrap;gap:8px;}
@@ -72,7 +72,7 @@
 .sim-pregunta{font-family:var(--sim-display);font-size:19px;font-weight:600;color:var(--sim-negro);}
 .sim-preview{font-family:var(--sim-mono);font-size:12.5px;font-weight:600;color:var(--sim-rojo);}
 .sim-botones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:5px;}
-.sim-op{font-family:var(--sim-mono);font-size:13px;font-weight:600;padding:13px 2px;border-radius:4px;cursor:pointer;
+.sim-op{font-family:var(--sim-mono);font-size:13px;font-weight:600;padding:13px 2px;border-radius:2px;cursor:pointer;
   border:1.5px solid var(--sim-linea);background:var(--sim-blanco);color:var(--sim-suave);transition:background .12s ease,color .12s ease,border-color .12s ease;}
 .sim-op.is-baja{border-color:#9fb3c8;color:#1f4a73;}
 .sim-op.is-sube{border-color:#e3a6ad;color:var(--sim-rojo);}
@@ -83,17 +83,17 @@
 .sim-op[disabled]{opacity:.3;cursor:not-allowed;background:var(--sim-blanco);}
 .sim-botones-leyenda{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--sim-mono);font-size:11px;color:var(--sim-tenue);}
 
-.sim-informe{margin:0;padding:16px 18px;background:var(--sim-papel2);border-radius:6px;font-size:14.5px;line-height:1.6;min-height:5.2em;}
+.sim-informe{margin:0;padding:16px 18px;background:var(--sim-papel2);border-radius:2px;font-size:14.5px;line-height:1.6;min-height:5.2em;}
 .sim-informe strong{display:block;font-family:var(--sim-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--sim-rojo);margin-bottom:6px;}
 
-.sim-tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--sim-linea);border:1px solid var(--sim-linea);border-radius:6px;overflow:hidden;margin-bottom:16px;}
+.sim-tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--sim-linea);border:1px solid var(--sim-linea);border-radius:2px;overflow:hidden;margin-bottom:16px;}
 /* Si queda un hueco en la última fila, se rellena con una celda blanca (no con el color de las líneas) */
 .sim-tablero::after{content:"";background:var(--sim-blanco);}
 .sim-tablero .is-alerta .sim-num{color:var(--sim-rojo);}
-.sim-barra{height:6px;background:var(--sim-papel2);border-radius:3px;margin-top:10px;overflow:hidden;}
-.sim-barra span{display:block;height:100%;background:var(--sim-rojo);border-radius:3px;transition:width .4s ease;}
+.sim-barra{height:6px;background:var(--sim-papel2);border-radius:2px;margin-top:10px;overflow:hidden;}
+.sim-barra span{display:block;height:100%;background:var(--sim-rojo);border-radius:2px;transition:width .4s ease;}
 
-.sim-grafico{background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:6px;padding:12px 10px 6px;}
+.sim-grafico{background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:2px;padding:12px 10px 6px;}
 .sim-grafico svg{display:block;width:100%;height:auto;}
 .sim-leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-family:var(--sim-mono);font-size:12px;color:var(--sim-suave);}
 .sim-leyenda i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;}
@@ -101,7 +101,7 @@
 .sim-leyenda i.piloto{background:repeating-linear-gradient(90deg,#8a8f9c 0 5px,transparent 5px 9px);}
 
 /* ---- Resultado ---- */
-.sim-final{max-width:760px;margin:0 auto;text-align:center;background:var(--sim-blanco);border:1.5px solid var(--sim-tinta);border-radius:6px;padding:40px 32px 34px;scroll-margin-top:110px;}
+.sim-final{max-width:760px;margin:0 auto;text-align:center;background:var(--sim-blanco);border:1.5px solid var(--sim-tinta);border-radius:2px;padding:40px 32px 34px;scroll-margin-top:110px;}
 .sim-puntaje{font-family:var(--sim-display);font-weight:600;color:var(--sim-rojo);font-size:96px;line-height:1;margin:10px 0 8px;}
 .sim-puntaje small{font-size:30px;color:var(--sim-tenue);}
 .sim-final h2{margin:0 0 .2em;}
@@ -122,7 +122,7 @@
 .sim-fecha{display:block;font-family:var(--sim-mono);font-size:12px;font-weight:500;color:var(--sim-tenue);margin-top:2px;}
 .sim-pregunta-sub{font-family:var(--sim-mono);font-size:11.5px;color:var(--sim-tenue);}
 
-.sim-radar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:-6px 0 20px;padding:11px 14px;background:var(--sim-papel2);border-radius:6px;font-size:13px;}
+.sim-radar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:-6px 0 20px;padding:11px 14px;background:var(--sim-papel2);border-radius:2px;font-size:13px;}
 .sim-radar b{font-family:var(--sim-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--sim-oro);margin-right:4px;}
 .sim-radar span{font-family:var(--sim-mono);font-size:12px;font-weight:600;color:var(--sim-suave);background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:20px;padding:3px 11px;}
 .sim-radar em{font-size:11.5px;color:var(--sim-tenue);font-style:normal;margin-left:auto;}
@@ -145,7 +145,7 @@
 .sim-eqs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px;}
 .sim-eqs li{padding:2px 0 6px;}
 .sim-eqs h4{margin-top:10px;}
-.sim-eq{display:block;margin:6px 0 6px !important;padding:10px 14px;background:var(--sim-papel2);border-left:3px solid var(--sim-oro);border-radius:0 6px 6px 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px !important;color:var(--sim-negro) !important;overflow-x:auto;white-space:nowrap;}
+.sim-eq{display:block;margin:6px 0 6px !important;padding:10px 14px;background:var(--sim-papel2);border-left:3px solid var(--sim-oro);border-radius:0 3px 3px 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px !important;color:var(--sim-negro) !important;overflow-x:auto;white-space:nowrap;}
 .sim-bib{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--sim-suave);}
 .sim-bib li{margin-bottom:6px;font-family:'Montserrat',sans-serif;}
 
@@ -200,14 +200,14 @@
 .sim-arranque{margin-top:22px;}
 .sim-nombre{max-width:420px;margin:0 0 14px;}
 .sim-nombre label{display:block;font-family:var(--sim-mono);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--sim-tenue);margin-bottom:8px;}
-.sim-nombre input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--sim-negro);background:#fff;border:1px solid var(--sim-linea);border-radius:4px;padding:12px 14px;}
+.sim-nombre input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--sim-negro);background:#fff;border:1px solid var(--sim-linea);border-radius:2px;padding:12px 14px;}
 .sim-nombre input:focus{outline:2px solid var(--sim-rojo);outline-offset:1px;border-color:var(--sim-rojo);}
 .sim-nombre-ayuda{font-size:12.5px;color:var(--sim-suave);margin:8px 0 0;}
 
 .sim-ranking{margin-top:48px;max-width:860px;}
 .sim-ranking h2{margin:0 0 6px;font-size:clamp(22px,2.4vw,28px);}
 .sim-ranking-sub{font-size:14px;color:var(--sim-suave);margin:0 0 16px;}
-.sim-rk-caja{background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:6px;overflow:hidden;}
+.sim-rk-caja{background:var(--sim-blanco);border:1px solid var(--sim-linea);border-radius:2px;overflow:hidden;}
 .sim-rk{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
 .sim-rk th,.sim-rk td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--sim-linea);font-size:15px;color:var(--sim-negro);}
 .sim-rk thead th{font-family:var(--sim-mono);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--sim-tenue);background:var(--sim-papel2);}

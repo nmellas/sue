@@ -207,6 +207,11 @@
     b.setAttribute("aria-pressed", pausaUsuario ? "true" : "false");
   }
 
+  // Actividades con página propia: si el título nombra el Encuentro, se enlaza a su página
+  function paginaPropia(act) {
+    return normalizar(act.titulo).indexOf("encuentro") !== -1 ? { href: "encuentro.html", texto: "Ver el 1.er Encuentro" } : null;
+  }
+
   function mostrarActividad(act, esUltima) {
     $("act-etiqueta").textContent = esUltima ? "Última actividad" : "Actividad";
     $("act-titulo").textContent = act.titulo;
@@ -214,6 +219,11 @@
     f.textContent = textoFecha(act.fecha);
     f.setAttribute("datetime", isoFecha(act.fecha));
     $("act-desc").textContent = act.descripcion;
+    var pag = paginaPropia(act), ev = $("act-evento");
+    if (!ev) { ev = el("p"); ev.id = "act-evento"; ev.style.marginTop = "1.2em"; $("act-desc").parentNode.insertBefore(ev, $("act-desc").nextSibling); }
+    ev.textContent = "";
+    ev.hidden = !pag;
+    if (pag) { var a = el("a", "btn btn-primary", pag.texto); a.href = pag.href; ev.appendChild(a); }
 
     var cont = $("act-slides"), dots = $("act-dots");
     cont.textContent = "";
@@ -322,6 +332,8 @@
       });
       acciones.appendChild(ver);
     }
+    var pagina = paginaPropia(act);
+    if (pagina) { var ir = el("a", "act-link", pagina.texto); ir.href = pagina.href; acciones.appendChild(ir); }
     body.appendChild(acciones);
     art.appendChild(body);
 
