@@ -4,11 +4,11 @@
    El HTML ya trae el gráfico de oferta y demanda. Este script lo reemplaza,
    al cargar la página, por otro gráfico con esta probabilidad:
 
-       Oferta y demanda ............ 80 %
-       Curva de Phillips ........... 5 %
-       Frontera de producción ...... 5 %
-       Curva de Lorenz ............. 5 %
-       Elección del consumidor ..... 5 %
+       Oferta y demanda ............ 90 %
+       Curva de Phillips ........... 2,5 %
+       Frontera de producción ...... 2,5 %
+       Curva de Lorenz ............. 2,5 %
+       Elección del consumidor ..... 2,5 %
 
    Para ver uno en particular: index.html?grafico=phillips
    (oferta · phillips · fpp · lorenz · consumidor)
@@ -18,7 +18,7 @@
 (function () {
   "use strict";
 
-  var PESOS = [["oferta", 0.80], ["phillips", 0.05], ["fpp", 0.05], ["lorenz", 0.05], ["consumidor", 0.05]];
+  var PESOS = [["oferta", 0.90], ["phillips", 0.025], ["fpp", 0.025], ["lorenz", 0.025], ["consumidor", 0.025]];
 
   function elegirId(r) {
     var acum = 0;
