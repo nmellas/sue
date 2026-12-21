@@ -697,6 +697,8 @@ display:block;margin:0 0 1.1em;
 font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);
 }
 .act-desc{white-space:pre-line;margin:0;}
+.act-media{min-width:0;}
+.act-media .act-contador{margin:.9em 0 0;min-height:1.2em;}
 .act-contador{
 margin:1.4em 0 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);
 font-variant-numeric:tabular-nums;
