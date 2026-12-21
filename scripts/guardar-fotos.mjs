@@ -90,9 +90,14 @@ async function descargar(id, ancho, destino) {
 }
 
 async function leerHoja(url) {
-  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
-  if (!r.ok) throw new Error("No se pudo leer la hoja: " + r.status);
-  return parseCSV(await r.text());
+  // Google a veces responde un error pasajero (400/429/5xx): se reintenta hasta 4 veces
+  for (let intento = 1; ; intento++) {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now()).catch((e) => ({ ok: false, status: e.message }));
+    if (r.ok) return parseCSV(await r.text());
+    if (intento >= 4) throw new Error("No se pudo leer la hoja: " + r.status);
+    console.log(`  la hoja respondió ${r.status}; reintento en ${5 * intento} s`);
+    await new Promise((ok) => setTimeout(ok, 5000 * intento));
+  }
 }
 
 /* ---------- Qué fotos hay ---------- */

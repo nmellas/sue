@@ -162,8 +162,12 @@
     if (!s || s.dataset.cargada) return;
     s.dataset.cargada = "1";
     // La primera foto va con prioridad alta; las demás se cargan de a una, justo antes de mostrarse
-    s.appendChild(crearImg(s._foto, CONFIG.anchoFoto, s._alt, i === 0 ? "alta" : true,
-      "(max-width: 860px) 100vw, 700px"));
+    var img = crearImg(s._foto, CONFIG.anchoFoto, s._alt, i === 0 ? "alta" : true,
+      "(max-width: 860px) 100vw, 700px");
+    // Las fotos verticales o casi cuadradas se centran en vez de anclarse abajo
+    function encuadre() { if (img.naturalWidth && img.naturalWidth / img.naturalHeight < 1.3) img.style.objectPosition = "50% 50%"; }
+    if (img.complete) encuadre(); else img.addEventListener("load", encuadre);
+    s.appendChild(img);
   }
 
   function ir(n) {
@@ -203,7 +207,12 @@
 
   function actualizarBotonPausa() {
     var b = $("act-pausa");
-    b.textContent = pausaUsuario ? "Reanudar" : "Pausar";
+    // Símbolos: ▶ cuando está en pausa (para reanudar), ❚❚ cuando avanza (para pausar)
+    b.innerHTML = pausaUsuario
+      ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>'
+      : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2h2.9v9.6H2zM7.1 1.2H10v9.6H7.1z"/></svg>';
+    b.setAttribute("aria-label", pausaUsuario ? "Reanudar las fotos" : "Pausar las fotos");
+    b.title = pausaUsuario ? "Reanudar" : "Pausar";
     b.setAttribute("aria-pressed", pausaUsuario ? "true" : "false");
   }
 

@@ -142,8 +142,15 @@ function construirSitemap(base, articulos) {
 }
 
 /* ---------- Generación ---------- */
-const res = await fetch(CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
-if (!res.ok) throw new Error("No se pudo leer la hoja: " + res.status);
+// Google a veces responde un error pasajero (400/429/5xx): se reintenta hasta 4 veces
+let res;
+for (let intento = 1; ; intento++) {
+  res = await fetch(CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now()).catch((e) => ({ ok: false, status: e.message }));
+  if (res.ok) break;
+  if (intento >= 4) throw new Error("No se pudo leer la hoja: " + res.status);
+  console.log(`La hoja respondió ${res.status}; reintento en ${5 * intento} s`);
+  await new Promise((ok) => setTimeout(ok, 5000 * intento));
+}
 const filas = parseCSV(await res.text());
 const plantilla = await leer("articulo.html");
 
