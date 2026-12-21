@@ -12,18 +12,19 @@
    ── CÓMO SE ACTIVA (una sola vez) ─────────────────────────────────────────
    A. Clave de GitHub (token): github.com → Settings → Developer settings →
       Personal access tokens → Fine-grained tokens → Generate new token.
-        - Repository access: Only select repositories → nmellas/sue
+        - Resource owner: sue-chile (la organización, no la cuenta personal)
+        - Repository access: Only select repositories → sue-chile/sue
         - Permissions → Repository permissions → Contents: Read and write
         - Expiration: 1 año (al vencer hay que crear otra y repetir el paso B)
    B. En este proyecto: engranaje (Configuración del proyecto) → Propiedades
       del script → GITHUB_TOKEN = la clave del paso A.
    C. Ejecutar la función instalarActivadores (una vez). Google pide
       autorizar el script con la cuenta de la SUE.
-   D. Ejecutar probarAviso: en github.com/nmellas/sue → Actions debe aparecer
+   D. Ejecutar probarAviso: en github.com/sue-chile/sue → Actions debe aparecer
       una ejecución nueva de "Páginas de publicaciones".
    ========================================================================== */
 
-const REPO = "nmellas/sue";
+const REPO = "sue-chile/sue";
 
 // Hojas de respuestas de los formularios (cuenta de la SUE)
 const HOJAS = {
