@@ -7,7 +7,7 @@
 <title>Sé el Banco Central — SUE, Sociedad Universitaria de Economía</title>
 <meta name="description" content="Decide la tasa de interés durante dos o cuatro años, enfrenta shocks de la economía chilena y lleva la inflación a la meta. Un simulador de la Sociedad Universitaria de Economía.">
 <link rel="stylesheet" href="styles.css?v=31">
-<link rel="stylesheet" href="simulador.css?v=18">
+<link rel="stylesheet" href="simulador.css?v=19">
 <!-- Ícono de la pestaña -->
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico?v=2">
@@ -123,19 +123,19 @@
                 <p class="sim-eq">π<sup>e</sup><sub>t</sub> = c<sub>t</sub> · π* + (1 − c<sub>t</sub>) · π<sub>t−1</sub></p>
                 <p>La gente espera que la inflación vuelva a la meta (π* = 3%) en la medida en que cree en el Banco Central; si no, extrapola la inflación pasada. Es la idea de credibilidad de Barro y Gordon (1983).</p></li>
               <li><h4>Tasa real y rezago de transmisión</h4>
-                <p class="sim-eq">r<sub>t</sub> = i<sub>t</sub> − π<sup>e</sup><sub>t</sub> &nbsp;&nbsp;·&nbsp;&nbsp; r̄<sub>t</sub> = ½ r<sub>t</sub> + ½ r<sub>t−1</sub></p>
+                <p class="sim-eq">r<sub>t</sub> = i<sub>t</sub> − π<sup>e</sup><sub>t</sub> <span class="sim-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span> r̄<sub>t</sub> = ½ r<sub>t</sub> + ½ r<sub>t−1</sub></p>
                 <p>La actividad responde a la tasa <em>real</em>, no a la nominal, y con rezago: la mitad del efecto de una decisión llega recién el trimestre siguiente.</p></li>
               <li><h4>Tipo de cambio</h4>
                 <p class="sim-eq">q<sub>t</sub> = 0,6 q<sub>t−1</sub> − 0,9 Δi<sub>t</sub> − 0,25 (i<sub>t</sub> − 4%) + f<sub>t</sub></p>
                 <p>Subir la tasa aprecia el peso (una versión simplificada de la paridad descubierta de intereses), y un shock externo <em>f</em> (cobre, Fed, aversión al riesgo) lo deprecia. El canal cambiario es clave en economías abiertas (Ball, 1999; para Chile, Medina y Soto, 2007).</p></li>
               <li><h4>Curva IS dinámica</h4>
-                <p class="sim-eq">y<sub>t</sub> = 0,6 y<sub>t−1</sub> − 0,7 (r̄<sub>t</sub> − r*) + 0,12 q<sub>t</sub> + d<sub>t</sub> &nbsp;&nbsp;·&nbsp;&nbsp; r* = 1%</p>
+                <p class="sim-eq">y<sub>t</sub> = 0,6 y<sub>t−1</sub> − 0,7 (r̄<sub>t</sub> − r*) + 0,12 q<sub>t</sub> + d<sub>t</sub> <span class="sim-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span> r* = 1%</p>
                 <p>La brecha de actividad es persistente, cae cuando la tasa real supera su nivel neutral (r*) y sube con un peso depreciado (exportaciones más competitivas) o con shocks de demanda <em>d</em> (Clarida, Galí y Gertler, 1999).</p></li>
               <li><h4>Curva de Phillips híbrida</h4>
                 <p class="sim-eq">π<sub>t</sub> = 0,5 π<sub>t−1</sub> + 0,5 π<sup>e</sup><sub>t</sub> + 0,25 y<sub>t</sub> + 0,2 (q<sub>t</sub> − q<sub>t−1</sub>) + s<sub>t</sub></p>
                 <p>La inflación depende de su propia inercia, de las expectativas, de qué tan caliente está la economía, del traspaso del tipo de cambio a los precios y de shocks de costos <em>s</em> (petróleo, alimentos, tarifas). Es la forma "híbrida" de Galí y Gertler (1999).</p></li>
               <li><h4>Credibilidad</h4>
-                <p class="sim-eq">c<sub>t</sub> ↓ si |π<sub>t</sub> − 3| &gt; 1 &nbsp;&nbsp;·&nbsp;&nbsp; c<sub>t</sub> ↑ 0,04 si no &nbsp;&nbsp;·&nbsp;&nbsp; 0,30 ≤ c ≤ 0,92</p>
+                <p class="sim-eq">c<sub>t</sub> ↓ si |π<sub>t</sub> − 3| &gt; 1 <span class="sim-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span> c<sub>t</sub> ↑ 0,04 si no <span class="sim-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span> 0,30 ≤ c ≤ 0,92</p>
                 <p>Perderla es rápido (más cuanto más te alejas de la meta); recuperarla toma tiempo. Esta asimetría es lo que hace tan costoso dejar que la inflación se descontrole.</p></li>
               <li><h4>Los shocks</h4>
                 <p class="sim-eq">d<sub>t</sub>, s<sub>t</sub>, f<sub>t</sub> &nbsp;→&nbsp; el 40% de cada uno se arrastra al trimestre siguiente</p>
@@ -146,7 +146,7 @@
             </ol>
             <h4>Cómo se calcula tu puntaje</h4>
             <p>En cada partida el computador revisa miles de caminos posibles (una búsqueda por haz sobre las 9 decisiones de cada trimestre) y encuentra dos recorridos: el que <strong>minimiza</strong> la pérdida total, L<sub>mín</sub>, que vale <strong>100 puntos</strong>; y el que la <strong>maximiza</strong>, L<sub>máx</sub>, que vale <strong>0 puntos</strong>. Esos dos recorridos siempre existen, así que 0 y 100 siempre son alcanzables. Tu puntaje es</p>
-            <p class="sim-eq">puntaje = 100 · [ 1 − ln(1 + r / 0,3) / ln(1 + r<sub>máx</sub> / 0,3) ] &nbsp;&nbsp;·&nbsp;&nbsp; r = (L − L<sub>mín</sub>) / (L<sub>mín</sub> + T) &nbsp;(T = nº de trimestres)</p>
+            <p class="sim-eq">puntaje = 100 · [ 1 − ln(1 + r / 0,3) / ln(1 + r<sub>máx</sub> / 0,3) ] <span class="sim-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span> r = (L − L<sub>mín</sub>) / (L<sub>mín</sub> + T) &nbsp;(T = nº de trimestres)</p>
             <p>Es decir, mide <em>cuántas veces peor que el óptimo</em> fue tu gestión, en escala logarítmica: los primeros errores duelen más. Ojo: el 100 corresponde al recorrido óptimo <em>con visión perfecta del futuro</em>, que nadie tiene en la vida real. Un buen jugador, sin bola de cristal, suele moverse entre 60 y 85; sobre 90 es excepcional.</p>
             <h4>Qué simplifica este modelo</h4>
             <p>Los parámetros son pedagógicos, no estimados con datos. No hay sector financiero, política fiscal endógena ni expectativas plenamente racionales. Los escenarios históricos están <em>inspirados</em> en episodios reales, con cifras aproximadas. Es un juego educativo: no representa las proyecciones ni los modelos del Banco Central de Chile.</p>
