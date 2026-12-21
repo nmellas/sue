@@ -221,7 +221,7 @@ background:transparent;color:var(--ink);
 
 /* ============ HERO ============ */
 .hero{
-padding:112px 0 96px;
+padding:72px 0 56px;
 position:relative;
 overflow:hidden;
 }
@@ -283,7 +283,7 @@ margin-top:6px;letter-spacing:.02em;
 @media (max-width:900px){
 .hero-grid{grid-template-columns:1fr;}
 .hero .chart-frame{display:none;} /* en teléfono y tablet el gráfico se oculta: la última actividad toma su lugar */
-.hero{padding:68px 0 60px;}
+.hero{padding:48px 0 40px;}
 }
 
 /* ============ DEGRADADOS CIRCULARES (todas las páginas) ============
