@@ -160,7 +160,7 @@ var SUE_IMAGEN = (function () {
         return (
           '<div class="pub-row' + (pub.imagen ? " has-thumb" : "") + '" data-tipo="' + escapeHtml(pub.tipo) + '">' +
             miniatura(pub, i) +
-            '<span class="idx">§' + (total - i) + '</span>' +
+            '<span class="idx">' + (total - i) + '</span>' +
             "<div>" +
               '<span class="meta">' + escapeHtml(pub.tipo).toUpperCase() +
                 (pub.autor ? " · " + escapeHtml(pub.autor) : "") +

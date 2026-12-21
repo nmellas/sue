@@ -93,7 +93,6 @@ align-items:center;
 gap:.5em;
 margin-bottom:.9em;
 }
-.eyebrow::before{content:"§";color:var(--gold);font-size:1.1em;}
 
 /* ============ TICKER ============ */
 .ticker-bar{
