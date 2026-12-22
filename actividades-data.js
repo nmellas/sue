@@ -3,7 +3,8 @@
    Lee las actividades aprobadas desde una hoja de Google Sheets publicada
    como CSV (alimentada por un Google Form) y arma:
      1) un carrusel con las fotos de la actividad más reciente
-     2) una grilla con todas las actividades (título, fecha, resumen)
+     2) una grilla con todas las actividades (título, fecha, resumen), cada una
+        enlazada a su página (a/titulo.html, ver scripts/generar-actividades.mjs)
    En index.html solo se muestra el carrusel (sin grilla).
    Ver TUTORIAL-actividades.md para la configuración.
    ========================================================================== */
@@ -221,18 +222,27 @@
     return normalizar(act.titulo).indexOf("encuentro") !== -1 ? { href: "encuentro.html", texto: "Ver el 1.er Encuentro" } : null;
   }
 
+  // Página de la actividad (a/titulo.html). La crea scripts/generar-actividades.mjs y la anota en
+  // actividades-paginas.js; mientras no exista (los primeros minutos), no se enlaza.
+  function paginaActividad(act) {
+    return (window.SUE_ACTIVIDADES || {})[act.titulo + "|" + isoFecha(act.fecha)] || "";
+  }
+
   function mostrarActividad(act, esUltima) {
     $("act-etiqueta").textContent = esUltima ? "Última actividad" : "Actividad";
-    $("act-titulo").textContent = act.titulo;
+    var url = paginaActividad(act), tit = $("act-titulo");
+    tit.textContent = url ? "" : act.titulo;
+    if (url) { var at = el("a", null, act.titulo); at.href = url; tit.appendChild(at); }
     var f = $("act-fecha");
     f.textContent = textoFecha(act.fecha);
     f.setAttribute("datetime", isoFecha(act.fecha));
     $("act-desc").textContent = act.descripcion;
     var pag = paginaPropia(act), ev = $("act-evento");
-    if (!ev) { ev = el("p"); ev.id = "act-evento"; ev.style.marginTop = "1.2em"; $("act-desc").parentNode.insertBefore(ev, $("act-desc").nextSibling); }
+    if (!ev) { ev = el("p"); ev.id = "act-evento"; $("act-desc").parentNode.insertBefore(ev, $("act-desc").nextSibling); }
     ev.textContent = "";
-    ev.hidden = !pag;
+    ev.hidden = !pag && !url;
     if (pag) { var a = el("a", "btn btn-primary", pag.texto); a.href = pag.href; ev.appendChild(a); }
+    if (url) { var av = el("a", "act-link", "Ver actividad →"); av.href = url; ev.appendChild(av); }
 
     var cont = $("act-slides"), dots = $("act-dots");
     cont.textContent = "";
@@ -323,23 +333,32 @@
     body.appendChild(p);
 
     var acciones = el("div", "act-card-actions");
-    var leer = el("button", "act-link", "Leer más");
-    leer.type = "button";
-    leer.hidden = true;
-    leer.addEventListener("click", function () {
-      var abierta = art.classList.toggle("is-expanded");
-      leer.textContent = abierta ? "Mostrar menos" : "Leer más";
-    });
-    acciones.appendChild(leer);
-
-    if (act.fotos.length) {
-      var ver = el("button", "act-link", act.fotos.length > 1 ? "Ver fotos" : "Ver foto");
-      ver.type = "button";
-      ver.addEventListener("click", function () {
-        mostrarActividad(act, esUltima);
-        $("act-showcase").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    var url = paginaActividad(act), leer = null;
+    if (url) {
+      // Toda la tarjeta abre la página de la actividad (el enlace se estira sobre ella)
+      var abrir = el("a", "act-link act-abrir", "Ver actividad →");
+      abrir.href = url;
+      abrir.setAttribute("aria-label", "Ver actividad: " + act.titulo);
+      acciones.appendChild(abrir);
+    } else {
+      leer = el("button", "act-link", "Leer más");
+      leer.type = "button";
+      leer.hidden = true;
+      leer.addEventListener("click", function () {
+        var abierta = art.classList.toggle("is-expanded");
+        leer.textContent = abierta ? "Mostrar menos" : "Leer más";
       });
-      acciones.appendChild(ver);
+      acciones.appendChild(leer);
+
+      if (act.fotos.length) {
+        var ver = el("button", "act-link", act.fotos.length > 1 ? "Ver fotos" : "Ver foto");
+        ver.type = "button";
+        ver.addEventListener("click", function () {
+          mostrarActividad(act, esUltima);
+          $("act-showcase").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        });
+        acciones.appendChild(ver);
+      }
     }
     var pagina = paginaPropia(act);
     if (pagina) { var ir = el("a", "act-link", pagina.texto); ir.href = pagina.href; acciones.appendChild(ir); }
@@ -348,7 +367,7 @@
 
     // Muestra "Leer más" solo si el resumen quedó recortado
     requestAnimationFrame(function () {
-      if (p.scrollHeight > p.clientHeight + 2) leer.hidden = false;
+      if (leer && p.scrollHeight > p.clientHeight + 2) leer.hidden = false;
     });
     return art;
   }

@@ -120,8 +120,7 @@ function construirSitemap(base, articulos) {
   const fijas = [
     { loc: base, changefreq: "daily", priority: "1.0" },
     { loc: base + "publicaciones.html", changefreq: "daily", priority: "0.8" },
-    { loc: base + "actividades.html", changefreq: "weekly", priority: "0.7",
-      imagenes: Object.values(FOTOS).filter((f) => f.tipo === "actividad").map((f) => base + f.src) },
+    { loc: base + "actividades.html", changefreq: "weekly", priority: "0.7" },
     { loc: base + "quienes-somos.html", changefreq: "monthly", priority: "0.6",
       imagenes: [base + "img/sue/equipo-sue.webp"] },
     { loc: base + "simulador.html", changefreq: "monthly", priority: "0.6" },
@@ -225,6 +224,11 @@ for (const [id, fila] of filas.entries()) {
     ] });
 }
 await writeFile(new URL("p/_direcciones.json", RAIZ), JSON.stringify(nuevoHistorial, null, 2) + "\n");
-await writeFile(new URL("sitemap.xml", RAIZ), construirSitemap(BASE, articulosParaSitemap));
+// Páginas de actividades (las crea antes scripts/generar-actividades.mjs)
+let actividades = {};
+try { actividades = JSON.parse(await leer("a/_direcciones.json")); } catch { actividades = {}; }
+const actividadesParaSitemap = Object.values(actividades).map((a) => ({
+  loc: `${BASE}a/${a.direcciones[0]}.html`, changefreq: "monthly", priority: "0.6", imagenes: a.imagenes }));
+await writeFile(new URL("sitemap.xml", RAIZ), construirSitemap(BASE, [...articulosParaSitemap, ...actividadesParaSitemap]));
 console.log(`Publicaciones generadas: ${total}`);
 console.log("sitemap.xml actualizado.");
