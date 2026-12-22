@@ -524,16 +524,11 @@ transition:border-color .15s ease;
 
 /* ============ ORGANIZACIONES Y ESTATUTOS (quienes somos) ============ */
 .org-logos{
---sep:clamp(36px,6vw,72px); /* espacio entre logos; la línea va justo al medio */
 list-style:none;margin:0;padding:0;
-display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px var(--sep);align-items:center;
+display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px clamp(24px,5vw,56px);align-items:center;
 }
-.org-logos li{position:relative;}
-/* Línea simple entre un logo y el siguiente */
-.org-logos li + li::before{
-content:"";position:absolute;top:50%;left:calc(var(--sep) / -2);
-width:1px;height:72px;margin-top:-36px;background:rgba(17,17,17,.18);
-}
+/* Cada logo va subrayado por su propia línea, separada de las demás */
+.org-logos li{border-bottom:1px solid rgba(17,17,17,.28);padding-bottom:14px;}
 .org-logos a{
 display:flex;align-items:center;justify-content:center;
 min-height:120px;
@@ -547,14 +542,8 @@ transition:opacity .15s ease;
 .org-logos img{max-width:100%;height:auto;}
 /* Celular: cinco en una fila serían ilegibles; van 2 por fila y el último centrado */
 @media (max-width:700px){
-.org-logos{--sep:40px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px;}
-.org-logos li:nth-child(odd)::before{display:none;}
-/* línea horizontal entre filas */
-.org-logos li:nth-child(odd):not(:first-child)::after{
-content:"";position:absolute;top:-16px;left:0;width:calc(200% + var(--sep));height:1px;background:rgba(17,17,17,.18);
-}
-.org-logos li:last-child:nth-child(odd)::after{width:100%;}
-.org-logos li:last-child:nth-child(odd){grid-column:1 / -1;}
+.org-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;}
+.org-logos li:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 16px);}
 }
 
 .doc-teaser{
