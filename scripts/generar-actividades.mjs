@@ -164,12 +164,14 @@ for (const a of actividades) {
     URL: BASE + a.url,
     IMAGEN: esc(portada),
     FECHA: hora(a),
-    PORTADA: a.fotos.length ? foto(a, 0, " act-foto-portada", "(max-width: 900px) 100vw, 840px", ' fetchpriority="high"') : "",
+    PORTADA: a.fotos.length ? `<div class="act-foto act-foto-portada">` +
+      img(a.fotos[0], a.titulo, "(max-width: 900px) 100vw, 840px", ' fetchpriority="high"') + `</div>` : "",
     TEXTO: parrafos(a.descripcion),
     ENLACE: encuentro ? `<p class="act-pag-enlace"><a class="btn btn-primary" href="encuentro.html#programa">Ver repeticiones</a></p>` : "",
-    GALERIA: a.fotos.length > 1
+    // La galería incluye también la foto principal: ahí es donde se amplían
+    GALERIA: a.fotos.length
       ? `<section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria">` +
-        a.fotos.slice(1).map((_, i) => foto(a, i + 1, "", "(max-width: 640px) 50vw, 270px", ' loading="lazy"')).join("\n") + `</div></section>`
+        a.fotos.map((_, i) => foto(a, i, "", "(max-width: 640px) 50vw, 270px", ' loading="lazy"')).join("\n") + `</div></section>`
       : "",
     OTRAS: otras.length
       ? `<section class="act-pag-seccion"><h2>Otras actividades</h2><div class="act-grid">${otras.map(tarjeta).join("\n")}</div></section>`

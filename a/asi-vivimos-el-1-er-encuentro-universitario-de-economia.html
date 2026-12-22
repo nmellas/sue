@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Así vivimos el 1.er Encuentro Universitario de Economía — SUE</title>
 <meta name="description" content="Entre el 27 y el 29 de octubre, la Sociedad Universitaria de Economía realizó en la FEN de la Universidad de Chile su 1.er Encuentro Universitario de Economía, tres jornadas de conversación sobre…">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=62">
 <!-- Ícono de la pestaña -->
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico?v=2">
@@ -49,17 +49,36 @@
 </header>
 
 <main class="article-container act-pagina">
-  <a href="actividades.html" class="back-link">Volver a actividades</a>
+  <a href="index.html" class="back-link" id="act-volver">Volver a inicio</a>
+  <script>
+  /* "Volver a actividades" solo si se llegó desde ese listado. Al pasar de una actividad a otra se recuerda el origen. */
+  (function () {
+    var origen = "inicio";
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      var ruta = r && r.origin === location.origin ? r.pathname : "";
+      if (/^\/actividades(\.html)?$/.test(ruta)) origen = "actividades";
+      else if (/^\/a\//.test(ruta)) origen = sessionStorage.getItem("sue-origen") || "inicio";
+      sessionStorage.setItem("sue-origen", origen);
+    } catch (e) {}
+    if (origen === "actividades") {
+      var v = document.getElementById("act-volver");
+      v.href = "actividades.html";
+      v.textContent = "Volver a actividades";
+    }
+  })();
+  </script>
 
   <article>
-    <a class="act-foto act-foto-portada" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg" aria-label="Ampliar foto 1 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 1" width="1600" height="1000" decoding="async" fetchpriority="high"></a>
+    <div class="act-foto act-foto-portada"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="Así vivimos el 1.er Encuentro Universitario de Economía" width="1600" height="1000" decoding="async" fetchpriority="high"></div>
     <div class="article-header">
       <h1 class="article-title">Así vivimos el 1.er Encuentro Universitario de Economía</h1>
       <div class="article-meta"><time datetime="2026-10-27">27 de octubre de 2026</time></div>
     </div>
     <div class="article-body"><p>Entre el 27 y el 29 de octubre, la Sociedad Universitaria de Economía realizó en la FEN de la Universidad de Chile su 1.er Encuentro Universitario de Economía, tres jornadas de conversación sobre los desafíos económicos del país.</p><p>José De Gregorio, Pablo Muñoz y Paola Bordón debatieron sobre inteligencia artificial y mercado laboral. Óscar Landerretche abordó la minería y el desarrollo sostenible, y Claudia Sanhueza conversó sobre desigualdad y crecimiento.</p><p>Además, seis estudiantes de distintas universidades presentaron investigaciones sobre competencia en combustibles, medios locales y delito, algoritmos de precios, sobreendeudamiento, capitalismo de redes y regulación farmacéutica. Valentina Paredes y Paola Bordón comentaron los trabajos.</p><p>Agradecemos a quienes hicieron posible esta primera versión.</p></div>
     <p class="act-pag-enlace"><a class="btn btn-primary" href="encuentro.html#programa">Ver repeticiones</a></p>
-    <section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria"><a class="act-foto" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2.jpg" aria-label="Ampliar foto 2 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 2" width="1600" height="1000" decoding="async" loading="lazy"></a>
+    <section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria"><a class="act-foto" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg" aria-label="Ampliar foto 1 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 1" width="1600" height="1000" decoding="async" loading="lazy"></a>
+<a class="act-foto" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2.jpg" aria-label="Ampliar foto 2 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-2.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 2" width="1600" height="1000" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-3.jpg" aria-label="Ampliar foto 3 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-3-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-3-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-3.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 3" width="1600" height="1000" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-4.jpg" aria-label="Ampliar foto 4 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-4-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-4-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-4.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 4" width="1600" height="1000" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-5.jpg" aria-label="Ampliar foto 5 de 16"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-5-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-5-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-5.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Así vivimos el 1.er Encuentro Universitario de Economía, foto 5" width="1600" height="1000" decoding="async" loading="lazy"></a>
@@ -129,7 +148,7 @@
 </footer>
 
 <script src="indicators.js"></script>
-<script src="actividad.js"></script>
+<script src="actividad.js?v=2"></script>
 <script src="script.js?v=2"></script>
 </body>
 </html>

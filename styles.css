@@ -772,12 +772,13 @@ background:none;border:0;border-bottom:1px solid var(--brick);padding:0 0 2px;
 
 /* ---- Página de cada actividad (a/titulo.html) ---- */
 .act-foto{
-display:block;position:relative;aspect-ratio:16 / 10;overflow:hidden;cursor:zoom-in;
+display:block;position:relative;aspect-ratio:16 / 10;overflow:hidden;
 background:var(--paper-2);border:1px solid var(--line);border-radius:3px;
 }
 /* Ancladas abajo, igual que en el carrusel: el logo SUE no se corta */
 .act-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transition:opacity .15s ease;}
-.act-foto:hover img{opacity:.88;}
+a.act-foto{cursor:zoom-in;}
+a.act-foto:hover img{opacity:.88;}
 .act-foto:focus-visible{outline:2px solid var(--brick);outline-offset:3px;}
 .act-foto-portada{margin-bottom:44px;}
 .act-pagina .article-header{padding-bottom:26px;}
@@ -791,7 +792,8 @@ background:var(--paper-2);border:1px solid var(--line);border-radius:3px;
 .act-pagina .act-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
 @media (max-width:640px){
 .act-galeria{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.act-foto-portada{margin-bottom:32px;}
+/* La foto principal va de borde a borde de la pantalla (compensa el margen de .article-container) */
+.act-foto-portada{margin:0 -32px 32px;border-width:1px 0;border-radius:0;}
 .act-pag-seccion{margin-top:56px;}
 }
 /* Visor de fotos en grande */

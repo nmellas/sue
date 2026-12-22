@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes — SUE</title>
 <meta name="description" content="El miércoles 23 de septiembre, la Sociedad Universitaria de Economía (SUE) recibió al consejero del Banco Central de Chile, Luis Felipe Céspedes, en la FEN, Universidad de Chile. En la actividad…">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=62">
 <!-- Ícono de la pestaña -->
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico?v=2">
@@ -49,17 +49,36 @@
 </header>
 
 <main class="article-container act-pagina">
-  <a href="actividades.html" class="back-link">Volver a actividades</a>
+  <a href="index.html" class="back-link" id="act-volver">Volver a inicio</a>
+  <script>
+  /* "Volver a actividades" solo si se llegó desde ese listado. Al pasar de una actividad a otra se recuerda el origen. */
+  (function () {
+    var origen = "inicio";
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      var ruta = r && r.origin === location.origin ? r.pathname : "";
+      if (/^\/actividades(\.html)?$/.test(ruta)) origen = "actividades";
+      else if (/^\/a\//.test(ruta)) origen = sessionStorage.getItem("sue-origen") || "inicio";
+      sessionStorage.setItem("sue-origen", origen);
+    } catch (e) {}
+    if (origen === "actividades") {
+      var v = document.getElementById("act-volver");
+      v.href = "actividades.html";
+      v.textContent = "Volver a actividades";
+    }
+  })();
+  </script>
 
   <article>
-    <a class="act-foto act-foto-portada" href="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1.jpg" aria-label="Ampliar foto 1 de 4"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes, foto 1" width="1600" height="2133" style="object-position:50% 64%" decoding="async" fetchpriority="high"></a>
+    <div class="act-foto act-foto-portada"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes" width="1600" height="2133" style="object-position:50% 64%" decoding="async" fetchpriority="high"></div>
     <div class="article-header">
       <h1 class="article-title">Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes</h1>
       <div class="article-meta"><time datetime="2026-09-23">23 de septiembre de 2026</time></div>
     </div>
     <div class="article-body"><p>El miércoles 23 de septiembre, la Sociedad Universitaria de Economía (SUE) recibió al consejero del Banco Central de Chile, Luis Felipe Céspedes, en la FEN, Universidad de Chile.</p><p>En la actividad &quot;IPoM y conversación: Detrás de la política monetaria de Chile&quot;, el consejero explicó cómo se construye y se lee el Informe de Política Monetaria (IPoM), revisó sus proyecciones y analizó los factores que marcaron la pauta del último informe. La instancia cerró con una conversación abierta, en la que los asistentes pudieron plantear sus preguntas directamente.</p><p>Agradecemos al consejero Céspedes y al Banco Central por su disposición a acercar la política monetaria a los estudiantes, y a todos quienes participaron.</p></div>
     
-    <section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria"><a class="act-foto" href="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2.jpg" aria-label="Ampliar foto 2 de 4"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes, foto 2" width="1600" height="1200" decoding="async" loading="lazy"></a>
+    <section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria"><a class="act-foto" href="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1.jpg" aria-label="Ampliar foto 1 de 4"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes, foto 1" width="1600" height="2133" style="object-position:50% 64%" decoding="async" loading="lazy"></a>
+<a class="act-foto" href="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2.jpg" aria-label="Ampliar foto 2 de 4"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-2.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes, foto 2" width="1600" height="1200" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-3.jpg" aria-label="Ampliar foto 3 de 4"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-3-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-3-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-3.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes, foto 3" width="1600" height="1200" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-4.jpg" aria-label="Ampliar foto 4 de 4"><img src="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-4-800.jpg" srcset="img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-4-800.jpg 800w, img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-4.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes, foto 4" width="1600" height="1200" decoding="async" loading="lazy"></a></div></section>
   </article>
@@ -117,7 +136,7 @@
 </footer>
 
 <script src="indicators.js"></script>
-<script src="actividad.js"></script>
+<script src="actividad.js?v=2"></script>
 <script src="script.js?v=2"></script>
 </body>
 </html>

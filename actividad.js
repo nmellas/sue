@@ -1,8 +1,8 @@
-/* actividad.js — páginas de actividades (a/*.html): abre las fotos en grande.
+/* actividad.js — páginas de actividades (a/*.html): abre en grande las fotos de la galería.
    Sin JavaScript, cada foto sigue siendo un enlace a la imagen completa. */
 (function () {
   "use strict";
-  var enlaces = [].slice.call(document.querySelectorAll(".act-foto"));
+  var enlaces = [].slice.call(document.querySelectorAll("a.act-foto"));
   var visor = document.createElement("dialog");
   if (!enlaces.length || typeof visor.showModal !== "function") return;
 

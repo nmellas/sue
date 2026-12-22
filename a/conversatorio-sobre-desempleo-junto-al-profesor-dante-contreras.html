@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conversatorio sobre Desempleo junto al profesor Dante Contreras — SUE</title>
 <meta name="description" content="El jueves 3 de septiembre, la Sociedad Universitaria de Economía (SUE) realizó un conversatorio sobre el mercado laboral en Chile. La actividad inició con una exposición de la Coordinación de…">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=62">
 <!-- Ícono de la pestaña -->
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico?v=2">
@@ -49,17 +49,36 @@
 </header>
 
 <main class="article-container act-pagina">
-  <a href="actividades.html" class="back-link">Volver a actividades</a>
+  <a href="index.html" class="back-link" id="act-volver">Volver a inicio</a>
+  <script>
+  /* "Volver a actividades" solo si se llegó desde ese listado. Al pasar de una actividad a otra se recuerda el origen. */
+  (function () {
+    var origen = "inicio";
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      var ruta = r && r.origin === location.origin ? r.pathname : "";
+      if (/^\/actividades(\.html)?$/.test(ruta)) origen = "actividades";
+      else if (/^\/a\//.test(ruta)) origen = sessionStorage.getItem("sue-origen") || "inicio";
+      sessionStorage.setItem("sue-origen", origen);
+    } catch (e) {}
+    if (origen === "actividades") {
+      var v = document.getElementById("act-volver");
+      v.href = "actividades.html";
+      v.textContent = "Volver a actividades";
+    }
+  })();
+  </script>
 
   <article>
-    <a class="act-foto act-foto-portada" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1.jpg" aria-label="Ampliar foto 1 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 1" width="1600" height="1067" decoding="async" fetchpriority="high"></a>
+    <div class="act-foto act-foto-portada"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1.jpg 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras" width="1600" height="1067" decoding="async" fetchpriority="high"></div>
     <div class="article-header">
       <h1 class="article-title">Conversatorio sobre Desempleo junto al profesor Dante Contreras</h1>
       <div class="article-meta"><time datetime="2026-09-03">3 de septiembre de 2026</time></div>
     </div>
     <div class="article-body"><p>El jueves 3 de septiembre, la Sociedad Universitaria de Economía (SUE) realizó un conversatorio sobre el mercado laboral en Chile. La actividad inició con una exposición de la Coordinación de Investigación de la SUE sobre las cifras actuales de desempleo. Posteriormente, el economista y académico de la FEN Universidad de Chile, Dante Contreras, analizó el desempleo, las brechas de género y las políticas públicas orientadas al crecimiento inclusivo.</p><p>Agradecemos al profesor Contreras por su disposición y a los asistentes por su participación y preguntas.</p></div>
     
-    <section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria"><a class="act-foto" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2.jpg" aria-label="Ampliar foto 2 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 2" width="1600" height="1066" decoding="async" loading="lazy"></a>
+    <section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria"><a class="act-foto" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1.jpg" aria-label="Ampliar foto 1 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 1" width="1600" height="1067" decoding="async" loading="lazy"></a>
+<a class="act-foto" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2.jpg" aria-label="Ampliar foto 2 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-2.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 2" width="1600" height="1066" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-3.jpg" aria-label="Ampliar foto 3 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-3-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-3-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-3.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 3" width="1600" height="1066" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-4.jpg" aria-label="Ampliar foto 4 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-4-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-4-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-4.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 4" width="1600" height="1067" decoding="async" loading="lazy"></a>
 <a class="act-foto" href="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-5.jpg" aria-label="Ampliar foto 5 de 5"><img src="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-5-800.jpg" srcset="img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-5-800.jpg 800w, img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-5.jpg 1600w" sizes="(max-width: 640px) 50vw, 270px" alt="Conversatorio sobre Desempleo junto al profesor Dante Contreras, foto 5" width="1600" height="1067" decoding="async" loading="lazy"></a></div></section>
@@ -118,7 +137,7 @@
 </footer>
 
 <script src="indicators.js"></script>
-<script src="actividad.js"></script>
+<script src="actividad.js?v=2"></script>
 <script src="script.js?v=2"></script>
 </body>
 </html>

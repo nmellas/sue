@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{TITULO}} — SUE</title>
 <meta name="description" content="{{RESUMEN}}">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=62">
 <!-- Ícono de la pestaña -->
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico?v=2">
@@ -55,7 +55,25 @@
 </header>
 
 <main class="article-container act-pagina">
-  <a href="actividades.html" class="back-link">Volver a actividades</a>
+  <a href="index.html" class="back-link" id="act-volver">Volver a inicio</a>
+  <script>
+  /* "Volver a actividades" solo si se llegó desde ese listado. Al pasar de una actividad a otra se recuerda el origen. */
+  (function () {
+    var origen = "inicio";
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      var ruta = r && r.origin === location.origin ? r.pathname : "";
+      if (/^\/actividades(\.html)?$/.test(ruta)) origen = "actividades";
+      else if (/^\/a\//.test(ruta)) origen = sessionStorage.getItem("sue-origen") || "inicio";
+      sessionStorage.setItem("sue-origen", origen);
+    } catch (e) {}
+    if (origen === "actividades") {
+      var v = document.getElementById("act-volver");
+      v.href = "actividades.html";
+      v.textContent = "Volver a actividades";
+    }
+  })();
+  </script>
 
   <article>
     {{PORTADA}}
@@ -119,7 +137,7 @@
 </footer>
 
 <script src="indicators.js"></script>
-<script src="actividad.js"></script>
+<script src="actividad.js?v=2"></script>
 <script src="script.js?v=2"></script>
 </body>
 </html>
