@@ -357,13 +357,6 @@ animation:draw 1.4s ease forwards;
 .curve{stroke-dashoffset:0;animation:none;}
 }
 
-/* Solo en computador (pantalla ancha y apaisada): la portada llena la primera pantalla: los cuadros de cifras aparecen recién al bajar.
-   --tope es lo que ocupan la cinta y la barra del menú (lo mide un script en index.html). */
-@media (min-width:901px) and (min-aspect-ratio:5/4){
-.hero{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--tope,140px));min-height:calc(100svh - var(--tope,140px));}
-.hero > .hero-grid{width:100%;}
-}
-
 /* ============ STAT STRIP ============ */
 .stat-strip{
 border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -389,6 +382,28 @@ text-transform:uppercase;letter-spacing:.08em;
 .stat{padding:20px 12px;}
 .stat .num{font-size:30px;}
 .stat .label{font-size:11px;}
+}
+
+/* Solo en computador (pantalla ancha y apaisada): la portada y la franja de cifras, más delgada,
+   llenan juntas la primera pantalla. --tope es lo que ocupan la cinta y la barra del menú
+   (lo mide un script en index.html). */
+@media (min-width:901px) and (min-aspect-ratio:5/4){
+.hero{
+--franja:84px;--alto:calc(100vh - var(--tope,140px) - var(--franja));--alto:calc(100svh - var(--tope,140px) - var(--franja));
+display:flex;flex-direction:column;justify-content:center;min-height:var(--alto);padding:28px 0;
+}
+.hero > .hero-grid{width:100%;}
+.hero .chart-frame svg{max-height:max(260px, calc(var(--alto) - 84px));} /* en pantallas bajas el gráfico se achica para que quepa todo */
+.stat-strip{height:84px;}
+.stat-strip .container{height:100%;}
+.stat{padding:0 24px;display:flex;flex-direction:column;justify-content:center;}
+.stat .num{font-size:29px;line-height:1.15;}
+.stat .label{font-size:11px;}
+}
+@media (min-width:901px) and (min-aspect-ratio:5/4) and (max-height:720px){
+.hero{padding:18px 0;}
+.hero h1{font-size:46px;}
+.hero-sub{margin-bottom:1.4em;}
 }
 
 /* ============ SECTION ============ */

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sociedad Universitaria de Economía (SUE)</title>
 <meta name="description" content="Organización estudiantil universitaria, independiente y pluralista. Investigamos, publicamos y debatimos sobre economía para llevar el análisis riguroso más allá del aula.">
-<link rel="stylesheet" href="styles.css?v=79">
+<link rel="stylesheet" href="styles.css?v=80">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -126,7 +126,7 @@
 <main>
   <!-- HERO -->
   <script>
-  /* Alto de la cinta y la barra del menú, para que en computador la portada llene justo el resto de la pantalla */
+  /* Alto de la cinta y la barra del menú, para que en computador la portada y la franja de cifras llenen justo el resto de la pantalla */
   (function () {
     var cinta = document.querySelector(".ticker-bar"), barra = document.querySelector(".site-header");
     function medir() { document.documentElement.style.setProperty("--tope", Math.floor(cinta.offsetHeight + barra.offsetHeight) + "px"); }
@@ -193,8 +193,8 @@
   </section>
   <script>
   /* Los miembros activos suben hasta el número escrito arriba (para cambiarlo, edita solo ese número):
-     parten un poco más abajo y difuminados, y terminan nítidos. Empieza al bajar, cuando la cifra
-     ya está bien a la vista y se retiró la pantalla de carga. */
+     parten un poco más abajo y difuminados, y terminan nítidos. Empieza cuando la cifra está a la
+     vista y ya se retiró la pantalla de carga. */
   (function () {
     var el = document.getElementById("miembros"), h = document.documentElement;
     if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -221,7 +221,7 @@
     new IntersectionObserver(function (en, io) {
       if (!en[en.length - 1].isIntersecting) return;
       io.disconnect(); visto = true; partir();
-    }, { threshold: .6, rootMargin: matchMedia("(min-width:901px) and (min-aspect-ratio:5/4)").matches ? "0px 0px -12% 0px" : "0px" }).observe(el);
+    }, { threshold: .6 }).observe(el);
     new MutationObserver(partir).observe(h, { attributes: true, attributeFilter: ["class"] });
   })();
   </script>
