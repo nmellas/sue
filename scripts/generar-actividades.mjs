@@ -205,7 +205,7 @@ const ultimas = actividades.slice(0, MAX_PORTADA).map((a) => {
 });
 const u = ultimas[0];
 const portada = (u ? `        <div class="act-slides" id="act-slides"><div class="act-slide is-active">` +
-  (u.src ? img(actividades[0].fotos[0], u.titulo, "(max-width: 820px) 200vw, 100vw",
+  (u.src ? img(actividades[0].fotos[0], u.titulo, `(max-width: 820px) ${Math.max(100, Math.round(125 * (actividades[0].fotos[0].ancho || 1600) / (actividades[0].fotos[0].alto || 1000)))}vw, 100vw`   /* en celular el marco es 4:5 */,
     ' fetchpriority="high"') : "") + `</div></div>
         <a class="act-centro" id="act-centro" href="${u.url}" tabindex="-1" aria-hidden="true" draggable="false"></a>
         <div class="act-plena-texto" id="act-texto" aria-live="polite">

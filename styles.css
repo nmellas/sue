@@ -3,7 +3,17 @@
   Sistema: papel de gráfico + tinta de sello + datos en mono
   ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Montserrat:wght@400;500;600;700&display=swap');
+/* Tipografías guardadas en la web (carpeta fonts/, licencia OFL), para no esperar a Google.
+   Newsreader solo existe en semi-negrita (títulos) y en itálica: para usar otro grosor hay que agregar su archivo. */
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/newsreader-600-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/newsreader-600.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/newsreader-italica-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/newsreader-italica.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/montserrat-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/montserrat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* Mientras llegan, letras del equipo ajustadas a las mismas medidas, para que el texto no salte */
+@font-face{font-family:'Newsreader respaldo';src:local('Georgia Bold'),local('Georgia');size-adjust:91.2%;ascent-override:81.1%;descent-override:28.5%;line-gap-override:0%;}
+@font-face{font-family:'Montserrat respaldo';src:local('Arial'),local('Roboto');size-adjust:113.1%;ascent-override:85.6%;descent-override:22.2%;line-gap-override:0%;}
 :root{
 --ink:        #bf0d1f; /* Rojo principal (extraído de Canva) */
 --ink-soft:   #960f1b; /* Rojo oscuro: párrafos y menú */
@@ -20,9 +30,9 @@
 --white:      #fbfbf6;
 --negroclaro: #111111;
 
---font-display: 'Newsreader', serif;
---font-body: 'Montserrat', sans-serif;
---font-mono: 'Montserrat', sans-serif; /* etiquetas, menú, botones y datos (antes IBM Plex Mono) */
+--font-display: 'Newsreader', 'Newsreader respaldo', serif;
+--font-body: 'Montserrat', 'Montserrat respaldo', sans-serif;
+--font-mono: 'Montserrat', 'Montserrat respaldo', sans-serif; /* etiquetas, menú, botones y datos (antes IBM Plex Mono) */
 --font-code: ui-monospace, SFMono-Regular, Menlo, monospace; /* solo para código dentro de artículos */
 
 --radius: 2px;
@@ -74,7 +84,7 @@ min-height: 90px; /* Asegura suficiente espacio vertical para el logo grande */
 img{max-width:100%;display:block;}
 a{color:inherit;}
 h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .4em;font-weight:600;letter-spacing:-0.01em;line-height:1.2;color:var(--negroclaro);}
-p{margin:0 0 1em;color:var(--ink-soft);font-family:'Montserrat', sans-serif;}
+p{margin:0 0 1em;color:var(--ink-soft);font-family:'Montserrat', 'Montserrat respaldo', sans-serif;}
 .container{max-width:var(--container);margin:0 auto;padding:0 28px;}
 
 /* --- focus visibility --- */
@@ -327,6 +337,8 @@ bottom:0;left:calc((100% - 100vw) / 2);
 background:radial-gradient(circle 250px at 80px calc(100% - 80px),
   rgba(168,59,44,0.34) 0%, rgba(168,59,44,0.20) 35%, rgba(168,59,44,0.08) 70%, transparent 100%);
 }
+/* Mientras la página se arma, su final va bajando: el resplandor inferior aparece recién cuando <main> está completo */
+main:not(:has(+ *))::after{display:none;}
 /* En el inicio el hero ya tiene su resplandor superior */
 body[data-page="inicio"] main::before{ display:none; }
 @media (max-width:700px){
@@ -1079,7 +1091,7 @@ color:var(--ink-soft);white-space:pre-wrap;
   padding:11px 16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;
 }
 .article-table th{
-  font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;letter-spacing:.03em;text-transform:uppercase;
+  font-family:'Montserrat', 'Montserrat respaldo', sans-serif;font-weight:700;font-size:12px;letter-spacing:.03em;text-transform:uppercase;
   color:var(--white);background:var(--ink);white-space:normal;
 }
 .article-table tbody tr:last-child td{border-bottom:none;}
@@ -1119,6 +1131,9 @@ body[data-page="publicaciones"] .article-header{border-bottom-color:var(--brick)
 .banner-foto{margin:0;width:100%;height:clamp(230px,36vw,600px);overflow:hidden;background:#2a1a12;}
 .banner-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 85%;transform:scale(1.04);transform-origin:0 85%;}
 .page-head + .banner-foto{margin-top:0;}
+
+/* Espacio reservado mientras llegan los datos de la planilla, para que lo de abajo no salte */
+#act-estado, #pub-list:empty{min-height:90vh;}
 
 /* ============ PANTALLA DE CARGA (inicio) ============
    Un solo logo: parte recortado para mostrar solo el ícono, centrado, y luego se corre a la

@@ -43,7 +43,8 @@
         if (a.encuadre) img.style.objectPosition = a.encuadre;   // lo define generar-actividades.mjs
       }
       img.className = "espera";
-      img.sizes = "(max-width: 820px) 200vw, 100vw";
+      // En celular la foto llena un marco vertical (4:5): una horizontal necesita más ancho que la pantalla
+      img.sizes = "(max-width: 820px) " + Math.max(100, Math.round(125 * (a.ancho || 1600) / (a.alto || 1000))) + "vw, 100vw";
       img.srcset = a.src800 + " 800w, " + a.src + " 1600w";
       img.src = a.src;
       vistas[n].appendChild(img);

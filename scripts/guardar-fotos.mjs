@@ -29,6 +29,8 @@ const leer = (f) => readFile(new URL(f, RAIZ), "utf8");
 const existe = (f) => access(new URL(f, RAIZ)).then(() => true, () => false);
 
 const ANCHO = 1600, ANCHO_CHICO = 800;
+// Peso máximo de cada versión (bytes): si se pasa, se pide de nuevo con más compresión
+const TOPE = { 1600: 230e3, 800: 95e3 }, CALIDADES = [82, 74, 66, 58];
 const CARPETAS = { actividad: "img/actividades/", publicacion: "img/publicaciones/" };
 
 /* ---------- Utilidades ---------- */
@@ -137,10 +139,10 @@ async function franjaTransparente(id) {
   return revisarTransparencia(Buffer.from(await png.arrayBuffer()));
 }
 
-async function descargar(id, ancho, destino) {
-  if (await existe(destino)) return readFile(new URL(destino, RAIZ));
+async function descargar(id, ancho, destino, nivel = 0) {
+  if (!nivel && await existe(destino)) return readFile(new URL(destino, RAIZ));
   const png = destino.endsWith(".png");
-  const url = `https://lh3.googleusercontent.com/d/${id}=w${ancho}${png ? "-rp" : "-rj-l82"}`;
+  const url = `https://lh3.googleusercontent.com/d/${id}=w${ancho}${png ? "-rp" : `-rj-l${CALIDADES[nivel]}`}`;
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 30000);
   try {
@@ -148,6 +150,7 @@ async function descargar(id, ancho, destino) {
     const tipo = r.headers.get("content-type") || "";
     if (!r.ok || !tipo.startsWith(png ? "image/png" : "image/jpeg")) throw new Error(`${r.status} ${tipo}`);
     const buf = Buffer.from(await r.arrayBuffer());
+    if (!png && buf.length > TOPE[ancho] && nivel < CALIDADES.length - 1) return descargar(id, ancho, destino, nivel + 1);
     await writeFile(new URL(destino, RAIZ), buf);
     console.log("  descargada:", destino, Math.round(buf.length / 1024) + " KB");
     return buf;
