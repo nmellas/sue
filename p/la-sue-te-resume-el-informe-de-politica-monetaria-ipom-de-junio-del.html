@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La SUE te resume el Informe de Política Monetaria (IPoM) de junio del 2026 — SUE</title>
 <meta name="description" content="El Informe de Política Monetaria (IPoM) de junio de 2026 del Banco Central de Chile detalla una economía afectada por un shock petrolero y una contracción transitoria en recursos naturales,…">
-<link rel="stylesheet" href="styles.css?v=72">
+<link rel="stylesheet" href="styles.css?v=73">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -125,7 +125,7 @@
 <script src="fotos-drive.js"></script>
 <!-- Se carga para usar el MISMO enlace CSV que publicaciones.html (CONFIG.CSV_URL).
      Así el número de artículo en "articulo.html?id=…" siempre coincide. -->
-<script src="publicaciones-data.js?v=2"></script>
+<script src="publicaciones-data.js?v=3"></script>
 <script src="script.js?v=2"></script>
 <script>
   // Enlace de la hoja: se toma de publicaciones-data.js.
@@ -157,13 +157,13 @@
     // Copia dentro de la web (fotos-drive.js), si ya existe
     var local = id && window.SUE_FOTOS && window.SUE_FOTOS[id];
     if (local) return local.src;
-    if (id) return "https://lh3.googleusercontent.com/d/" + id + "=w" + (ancho || 1600) + "-rj-l82";
+    if (id) return "https://lh3.googleusercontent.com/d/" + id + "=w" + (ancho || 1600) + "-rw-l82";
     return /^https?:\/\//i.test(u) ? u : "";
   }
   function imagenRespaldo(raw, ancho) {
     var id = idDrive(primeraUrl(raw));
     if (id && window.SUE_FOTOS && window.SUE_FOTOS[id])
-      return "https://lh3.googleusercontent.com/d/" + id + "=w" + (ancho || 1600) + "-rj-l82";
+      return "https://lh3.googleusercontent.com/d/" + id + "=w" + (ancho || 1600) + "-rw-l82";
     return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w" + (ancho || 1600) : "";
   }
 
@@ -208,9 +208,18 @@
           var bruto = imgMatch[2].trim();
           var url = escapeHtml(imagenUrl(bruto) || bruto);
           var resp = escapeHtml(imagenRespaldo(bruto));
+          var foto = window.SUE_FOTOS && window.SUE_FOTOS[idDrive(bruto)];
+          var clase = "article-body-image" + (foto && foto.transparente ? " es-transparente" : "");
+          // Fondo transparente: se muestra solo la franja con contenido, sin el margen vacío
+          var recorte = "";
+          if (foto && foto.transparente && foto.ancho && foto.alto) {
+            var t = foto.transparente, fuera = 1 - (t.hasta - t.desde);
+            if (fuera > 0.02) recorte = ' style="aspect-ratio:' + foto.ancho + "/" + Math.round(foto.alto * (1 - fuera)) +
+              ";object-fit:cover;object-position:50% " + (t.desde / fuera * 100).toFixed(1) + '%"';
+          }
           return (
             '<figure class="article-body-figure">' +
-              '<img class="article-body-image" src="' + url + '" alt="' + alt + '" loading="lazy"' +
+              '<img class="' + clase + '" src="' + url + '" alt="' + alt + '" loading="lazy"' + recorte +
               (resp ? ' onerror="this.onerror=null;this.src=\'' + resp + '\';"' : "") + ">" +
               (alt ? "<figcaption>" + alt + "</figcaption>" : "") +
             "</figure>"

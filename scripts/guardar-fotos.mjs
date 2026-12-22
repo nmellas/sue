@@ -13,6 +13,8 @@
        img/actividades/<titulo>-<n>.jpg      (1600 px de ancho)
        img/actividades/<titulo>-<n>-800.jpg  (800 px, para celulares y miniaturas)
      y lo mismo en img/publicaciones/ (portada y fotos del artículo).
+   - Las imágenes con fondo transparente se guardan en PNG (en JPEG el fondo
+     se vería negro) y quedan marcadas con "transparente" (qué franja tiene contenido).
    - Escribe fotos-drive.js con la lista (id de Drive → archivo local). Las
      páginas la usan para mostrar la copia local; si una foto todavía no se
      copia (o falla), siguen mostrándola directo desde Drive, como antes.
@@ -20,6 +22,7 @@
      quitaron de la hoja se borran.
    ========================================================================== */
 import { readFile, writeFile, mkdir, readdir, rm, access } from "node:fs/promises";
+import { inflateSync } from "node:zlib";
 
 const RAIZ = new URL("../", import.meta.url);
 const leer = (f) => readFile(new URL(f, RAIZ), "utf8");
@@ -73,15 +76,77 @@ function medidasJPEG(buf) {
   return null;
 }
 
+const esPNG = (buf) => buf.length > 33 && buf.readUInt32BE(0) === 0x89504e47;
+const medidasPNG = (buf) => (esPNG(buf) ? { ancho: buf.readUInt32BE(16), alto: buf.readUInt32BE(20) } : null);
+
+// ¿El PNG tiene partes transparentes? No basta con que admita transparencia:
+// se revisan los píxeles, porque muchas capturas la admiten y son opacas.
+// Devuelve false o { desde, hasta }: la franja con contenido, de 0 a 1, para
+// que la página no muestre el margen vacío de arriba y abajo.
+function revisarTransparencia(buf) {
+  const completa = { desde: 0, hasta: 1 };
+  if (!esPNG(buf)) return false;
+  const { ancho, alto } = medidasPNG(buf);
+  const bits = buf[24], color = buf[25], entrelazado = buf[28];
+  const datos = [];
+  for (let i = 8; i + 8 <= buf.length;) {
+    const largo = buf.readUInt32BE(i), tipo = buf.toString("latin1", i + 4, i + 8);
+    if (tipo === "tRNS") return completa;
+    if (tipo === "IDAT") datos.push(buf.subarray(i + 8, i + 8 + largo));
+    i += 12 + largo;
+  }
+  if (color !== 4 && color !== 6) return false;   // sin canal de transparencia
+  if (bits !== 8 || entrelazado) return completa; // caso raro: se conserva por seguridad
+  const bpp = color === 6 ? 4 : 2, paso = ancho * bpp;
+  const px = inflateSync(Buffer.concat(datos));
+  let previa = Buffer.alloc(paso), claros = 0, primera = -1, ultima = -1;
+  for (let y = 0; y < alto; y++) {
+    const ini = y * (paso + 1), filtro = px[ini], fila = px.subarray(ini + 1, ini + 1 + paso);
+    for (let x = 0; x < paso; x++) {
+      const a = x >= bpp ? fila[x - bpp] : 0, b = previa[x], c = x >= bpp ? previa[x - bpp] : 0;
+      let suma = 0;
+      if (filtro === 1) suma = a;
+      else if (filtro === 2) suma = b;
+      else if (filtro === 3) suma = (a + b) >> 1;
+      else if (filtro === 4) {
+        const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        suma = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
+      fila[x] = (fila[x] + suma) & 255;
+    }
+    let visibles = 0;
+    for (let x = bpp - 1; x < paso; x += bpp) { if (fila[x] < 200) claros++; if (fila[x] > 12) visibles++; }
+    if (visibles) { if (primera < 0) primera = y; ultima = y; }
+    previa = fila;
+  }
+  if (claros <= ancho * alto * 0.005) return false;   // ignora bordes suavizados sueltos
+  if (primera < 0) return completa;
+  const aire = alto * 0.01, r = (n) => Math.round(n * 1000) / 1000;
+  return { desde: r(Math.max(0, primera - aire) / alto), hasta: r(Math.min(alto, ultima + 1 + aire) / alto) };
+}
+
+// Mira una versión chica de la imagen, en su formato original
+async function franjaTransparente(id) {
+  const r = await fetch(`https://lh3.googleusercontent.com/d/${id}=w400`, { signal: AbortSignal.timeout(30000) });
+  const tipo = r.headers.get("content-type") || "";
+  if (!r.ok || !tipo.startsWith("image/")) throw new Error(`${r.status} ${tipo}`);
+  if (tipo.startsWith("image/jpeg")) return false;
+  const png = tipo.startsWith("image/png") ? r
+    : await fetch(`https://lh3.googleusercontent.com/d/${id}=w400-rp`, { signal: AbortSignal.timeout(30000) });
+  if (!png.ok) throw new Error(String(png.status));
+  return revisarTransparencia(Buffer.from(await png.arrayBuffer()));
+}
+
 async function descargar(id, ancho, destino) {
   if (await existe(destino)) return readFile(new URL(destino, RAIZ));
-  const url = `https://lh3.googleusercontent.com/d/${id}=w${ancho}-rj-l82`;
+  const png = destino.endsWith(".png");
+  const url = `https://lh3.googleusercontent.com/d/${id}=w${ancho}${png ? "-rp" : "-rj-l82"}`;
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 30000);
   try {
     const r = await fetch(url, { signal: ctrl.signal });
     const tipo = r.headers.get("content-type") || "";
-    if (!r.ok || !tipo.startsWith("image/jpeg")) throw new Error(`${r.status} ${tipo}`);
+    if (!r.ok || !tipo.startsWith(png ? "image/png" : "image/jpeg")) throw new Error(`${r.status} ${tipo}`);
     const buf = Buffer.from(await r.arrayBuffer());
     await writeFile(new URL(destino, RAIZ), buf);
     console.log("  descargada:", destino, Math.round(buf.length / 1024) + " KB");
@@ -138,16 +203,25 @@ if (pubCsv) {
 /* ---------- Descarga ---------- */
 for (const c of Object.values(CARPETAS)) await mkdir(new URL(c, RAIZ), { recursive: true });
 
+// Lista anterior: evita volver a revisar la transparencia de cada imagen
+let previas = {};
+try {
+  const t = await leer("fotos-drive.js");
+  previas = JSON.parse(t.slice(t.indexOf("{", t.indexOf("window.SUE_FOTOS")), t.lastIndexOf("}") + 1));
+} catch { /* primera vez */ }
+
 const fotos = {};
 const archivosUsados = new Set();
 for (const p of pedidos) {
   const carpeta = CARPETAS[p.tipo];
-  const grande = `${carpeta}${p.nombre}.jpg`, chica = `${carpeta}${p.nombre}-800.jpg`;
   try {
+    const transparente = previas[p.id]?.transparente ?? await franjaTransparente(p.id);
+    const ext = transparente ? "png" : "jpg";
+    const grande = `${carpeta}${p.nombre}.${ext}`, chica = `${carpeta}${p.nombre}-800.${ext}`;
     const buf = await descargar(p.id, ANCHO, grande);
     await descargar(p.id, ANCHO_CHICO, chica);
-    const m = medidasJPEG(buf) || {};
-    fotos[p.id] = { src: grande, src800: chica, ancho: m.ancho || null, alto: m.alto || null, tipo: p.tipo, titulo: p.titulo };
+    const m = (transparente ? medidasPNG(buf) : medidasJPEG(buf)) || {};
+    fotos[p.id] = { src: grande, src800: chica, ancho: m.ancho || null, alto: m.alto || null, tipo: p.tipo, titulo: p.titulo, transparente };
     archivosUsados.add(grande); archivosUsados.add(chica);
   } catch (e) {
     console.warn("  no se pudo copiar", p.id, "→ se seguirá mostrando desde Drive:", e.message);
@@ -157,7 +231,7 @@ for (const p of pedidos) {
 // Borra las copias de fotos que ya no están en las hojas
 for (const c of Object.values(CARPETAS)) {
   for (const f of await readdir(new URL(c, RAIZ))) {
-    if (f.endsWith(".jpg") && !archivosUsados.has(c + f)) {
+    if (/\.(jpg|png)$/.test(f) && !archivosUsados.has(c + f)) {
       await rm(new URL(c + f, RAIZ));
       console.log("  borrada:", c + f);
     }

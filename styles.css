@@ -1021,9 +1021,10 @@ margin-bottom:44px;
 display:block;width:100%;height:auto;
 border:1.5px solid var(--ink);border-radius:3px;
 }
+.article-body-image.es-transparente{border:0;border-radius:0;} /* fondo transparente: va suelta, sin marco */
 .article-body-figure figcaption{
 font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);
-margin-top:10px;text-align:center;
+margin-top:10px;text-align:center;text-wrap:balance;
 }
 
 .article-body{
