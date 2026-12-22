@@ -186,7 +186,7 @@ for (const [id, fila] of filas.entries()) {
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:type" content="article">`,
-    `<meta property="og:site_name" content="SUE — Sociedad Universitaria de Economía">`,
+    `<meta property="og:site_name" content="Sociedad Universitaria de Economía">`,
     `<meta property="og:locale" content="es_CL">`,
     `<meta property="og:title" content="${esc(titulo)}">`,
     `<meta property="og:description" content="${esc(resumen)}">`,
