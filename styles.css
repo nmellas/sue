@@ -823,7 +823,13 @@ padding:140px 0 44px;background:linear-gradient(transparent, rgba(17,17,17,.64) 
 .act-plena-pie .act-enlaces{margin:0;}
 /* Zona que abre la actividad: deja libres las franjas de las flechas */
 .act-centro{position:absolute;z-index:1;top:0;left:80px;right:80px;bottom:0;}
+/* Tablets: la foto completa, con el logo de la esquina entero */
 @media (max-width:820px){
+.act-plena .act-stage{aspect-ratio:16 / 10;}
+.act-plena .act-slide img{object-position:50% 100%;}
+}
+/* Celulares */
+@media (max-width:600px){
 /* más alta; el encuadre deja fuera el logo de la esquina completo, en vez de cortarlo */
 .act-plena .act-stage{aspect-ratio:4 / 5;}
 .act-plena .act-slide img{object-position:42% 100%;}
