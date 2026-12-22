@@ -1132,14 +1132,39 @@ body[data-page="publicaciones"] .article-header{border-bottom-color:var(--brick)
    izquierda mientras aparecen las letras. El ícono ocupa el 37,7 % del ancho del logo. */
 .carga{
 position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
-background:var(--paper);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;
+background:var(--paper);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;
 }
 .cargando .carga{opacity:1;visibility:visible;transition:none;}
 .carga img{width:min(340px,72vw);height:auto;opacity:0;clip-path:inset(0 61.4% 0 0);transform:translateX(31.2%);}
 .carga.anima img{animation:carga-icono .4s ease forwards,carga-letras .9s cubic-bezier(.65,0,.2,1) .65s forwards;}
 @keyframes carga-icono{to{opacity:1;}}
 @keyframes carga-letras{to{clip-path:inset(0);transform:none;}}
+/* Mismas manchas rojas de la portada, en las mismas esquinas; crecen y se achican apenas */
+.carga::before, .carga::after{
+content:"";position:absolute;width:480px;height:480px;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle, rgba(168,59,44,0.38) 0%, rgba(168,59,44,0.14) 45%, transparent 72%);
+filter:blur(40px);
+}
+.carga::before{top:-160px;right:-160px;}
+.carga::after{bottom:-160px;left:-160px;}
+.cargando .carga::before, .cargando .carga::after{animation:carga-mancha 1.4s ease-in-out infinite alternate;}
+.cargando .carga::after{animation-direction:alternate-reverse;}
+@keyframes carga-mancha{from{transform:scale(1);}to{transform:scale(1.18);}}
+/* Línea fina bajo el logo con un tramo rojo que la recorre */
+.carga span{
+position:absolute;left:50%;top:calc(50% + min(340px,72vw) * .127 + 34px);width:110px;height:1px;margin-left:-55px;
+overflow:hidden;background:var(--hueso-2);opacity:0;
+}
+.carga.anima span{animation:carga-icono .4s ease .2s forwards;}
+.carga span::after{content:"";position:absolute;inset:0 60% 0 0;background:var(--brick);}
+.cargando .carga span::after{animation:carga-linea 1.2s ease-in-out infinite;}
+@keyframes carga-linea{from{transform:translateX(-100%);}to{transform:translateX(250%);}}
+@media (max-width:700px){
+.carga::before, .carga::after{width:320px;height:320px;}
+.carga::before{top:-120px;right:-140px;}
+.carga::after{bottom:-120px;left:-140px;}
+}
 /* El gráfico de la portada espera a que se retire la pantalla para dibujarse */
 .cargando .hero *{animation-play-state:paused !important;}
-@media (prefers-reduced-motion:reduce){.carga img{clip-path:none;transform:none;}.carga.anima img{animation:none;opacity:1;}}
+@media (prefers-reduced-motion:reduce){.carga img{clip-path:none;transform:none;}.carga.anima img{animation:none;opacity:1;}.carga span{display:none;}.cargando .carga::before, .cargando .carga::after{animation:none;}}
 @media print{.carga{display:none;}}
