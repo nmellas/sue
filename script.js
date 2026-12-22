@@ -146,20 +146,18 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   "use strict";
   var estilo = document.createElement("style");
+  // Una sola pieza en dos colores (sin una capa debajo de otra), para que no asome un filo claro
   estilo.textContent =
     // Separada del borde y con tope: empieza bajo la barra superior y termina antes del borde inferior.
-    // El contorno claro solo se nota sobre fotos y fondos rojos.
-    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:3px;z-index:40;pointer-events:none;background:#E6DBC8;border-radius:2px;box-shadow:0 0 0 1px rgba(255,250,242,.75);overflow:hidden;}" +
-    ".avance i{display:block;height:100%;background:#CD1729;transform:scaleY(0);transform-origin:top;will-change:transform;}" +
+    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:3px;z-index:40;pointer-events:none;border-radius:2px;background:linear-gradient(#CD1729 var(--avance,0%),#E6DBC8 0);box-shadow:0 0 5px rgba(50,0,6,.3);}" +
     "@media (min-width:1300px){.avance{left:28px;}}" +
     "@media (max-width:700px){.avance{left:10px;top:136px;bottom:44px;width:2px;}}" +
     "@media print{.avance{display:none;}}";
   document.head.appendChild(estilo);
 
-  var linea = document.createElement("div"), relleno = document.createElement("i");
+  var linea = document.createElement("div");
   linea.className = "avance";
   linea.setAttribute("aria-hidden", "true");
-  linea.appendChild(relleno);
   document.body.appendChild(linea);
 
   var pendiente = false;
@@ -168,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var total = document.documentElement.scrollHeight - window.innerHeight;
     var parte = total > 1 ? window.pageYOffset / total : 1;
     if (total - window.pageYOffset < 2) parte = 1;   // redondeos del navegador: al final, llena
-    relleno.style.transform = "scaleY(" + Math.max(0, Math.min(1, parte)) + ")";
+    linea.style.setProperty("--avance", (Math.max(0, Math.min(1, parte)) * 100).toFixed(2) + "%");
   }
   function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
 
