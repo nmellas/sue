@@ -8,7 +8,7 @@
 .sim{--sim-rojo:var(--brick,#CD1729);--sim-tinta:var(--ink,#bf0d1f);--sim-suave:var(--ink-soft,#960f1b);
   --sim-tenue:var(--ink-faint,#d4636e);--sim-linea:var(--line,#c9cdb6);--sim-blanco:var(--white,#fbfbf6);
   --sim-papel:var(--paper,#FFFAF2);--sim-papel2:var(--paper-2,#F5EFE5);--sim-oro:var(--gold,#b98a1f);
-  --sim-negro:var(--negroclaro,#111);--sim-display:var(--font-display,'Fraunces',serif);--sim-mono:var(--font-mono,'Montserrat',sans-serif);}
+  --sim-negro:var(--negroclaro,#111);--sim-display:var(--font-display,'Newsreader',serif);--sim-mono:var(--font-mono,'Montserrat',sans-serif);}
 
 /* ---- Tipografía base de datos ---- */
 .sim-lbl{font-family:var(--sim-mono);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--sim-tenue);margin-bottom:6px;}
@@ -145,7 +145,7 @@
 .sim-eqs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;}
 .sim-eqs li{padding:2px 0 6px;}
 .sim-eqs h4{margin-top:10px;}
-.sim-eq{display:block;margin:6px 0 6px !important;padding:10px 14px;background:var(--sim-papel2);border-left:3px solid var(--sim-oro);border-radius:0 3px 3px 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px !important;color:var(--sim-negro) !important;overflow-x:auto;white-space:nowrap;}
+.sim-eq{display:block;margin:6px 0 6px !important;padding:10px 14px;background:var(--sim-papel2);border-left:3px solid var(--sim-oro);border-radius:0 3px 3px 0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:16px !important;color:var(--sim-negro) !important;overflow-x:auto;white-space:nowrap;}
 /* En celular las ecuaciones se parten en varias líneas (en cada "·" y donde haga falta) en vez de cortarse */
 @media (max-width:600px){
   .sim-eq{white-space:normal;font-size:15px !important;line-height:1.55;}

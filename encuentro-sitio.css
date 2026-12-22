@@ -1,7 +1,7 @@
 /* Cabecera, cinta de indicadores y pie: mismos estilos que el resto del sitio (styles.css).
    Única diferencia: la cabecera va en rojo. */
 :root{--ink:#bf0d1f;--ink-soft:#960f1b;--ink-faint:#d4636e;--paper:#FFFAF2;--paper-2:#F5EFE5;--brick:#CD1729;--brick-dark:#980A18;--gold:#b98a1f;--line:#c9cdb6;--white:#fbfbf6;
---font-display:'Fraunces',serif;--font-mono:'Montserrat',sans-serif;--container:1180px;}
+--font-display:'Newsreader',serif;--font-mono:'Montserrat',sans-serif;--container:1180px;}
 [hidden]{display:none !important;}
 .container{max-width:var(--container);margin:0 auto;padding:0 28px;}
 
