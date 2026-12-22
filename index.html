@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUE — Sociedad Universitaria de Economía</title>
 <meta name="description" content="Organización estudiantil universitaria, independiente y pluralista. Investigamos, publicamos y debatimos sobre economía para llevar el análisis riguroso más allá del aula.">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=42">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -160,10 +160,21 @@
   <!-- ÚLTIMA ACTIVIDAD (se oculta sola si todavía no hay actividades) -->
   <section class="section" id="act-home" hidden>
     <div class="container">
-      <div class="act-showcase" id="act-showcase">
-        <div class="act-media">
+      <div class="act-portada" id="act-showcase">
+        <div class="act-info act-portada-texto">
+          <div>
+            <span class="eyebrow" id="act-etiqueta">Última actividad</span>
+            <h2 id="act-titulo"></h2>
+            <time class="act-fecha" id="act-fecha"></time>
+          </div>
+          <p class="act-enlaces">
+            <a class="act-link" id="act-ver" hidden>Ver actividad →</a>
+            <a class="act-link" href="actividades.html">Ver todas las actividades →</a>
+          </p>
+        </div>
         <div class="act-stage" id="act-stage" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de la última actividad">
           <div class="act-slides" id="act-slides"></div>
+          <a class="act-centro" id="act-centro" tabindex="-1" aria-hidden="true" draggable="false" hidden></a>
           <button type="button" class="act-arrow act-prev" id="act-prev" aria-label="Foto anterior">&#8249;</button>
           <button type="button" class="act-arrow act-next" id="act-next" aria-label="Foto siguiente">&#8250;</button>
           <div class="act-bar">
@@ -172,17 +183,6 @@
           </div>
         </div>
         <p class="act-contador" id="act-contador" aria-live="polite"></p>
-        </div>
-        <div class="act-info">
-          <span class="eyebrow" id="act-etiqueta">Última actividad</span>
-          <h2 id="act-titulo"></h2>
-          <time class="act-fecha" id="act-fecha"></time>
-          <p class="act-desc" id="act-desc"></p>
-          <p class="act-enlaces">
-            <a class="act-link" id="act-ver" hidden>Ver actividad →</a>
-            <a class="act-link" href="actividades.html">Ver todas las actividades →</a>
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -360,7 +360,7 @@
 <script src="fotos-drive.js"></script>
 <script src="publicaciones-data.js?v=2"></script>
 <script src="actividades-paginas.js"></script>
-<script src="actividades-data.js?v=6"></script>
+<script src="actividades-data.js?v=9"></script>
 <script src="script.js?v=2"></script>
 <script>
 /* Última publicación en el inicio */

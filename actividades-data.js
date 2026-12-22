@@ -164,7 +164,7 @@
     s.dataset.cargada = "1";
     // La primera foto va con prioridad alta; las demás se cargan de a una, justo antes de mostrarse
     var img = crearImg(s._foto, CONFIG.anchoFoto, s._alt, i === 0 ? "alta" : true,
-      "(max-width: 860px) 100vw, 700px");
+      $("act-home") ? "(max-width: 1180px) 100vw, 1100px" : "(max-width: 860px) 100vw, 700px");
     // Las fotos verticales o casi cuadradas se centran en vez de anclarse abajo
     function encuadre() { if (img.naturalWidth && img.naturalWidth / img.naturalHeight < 1.3) img.style.objectPosition = "50% 50%"; }
     if (img.complete) encuadre(); else img.addEventListener("load", encuadre);
@@ -231,9 +231,13 @@
     var f = $("act-fecha");
     f.textContent = textoFecha(act.fecha);
     f.setAttribute("datetime", isoFecha(act.fecha));
-    $("act-desc").textContent = act.descripcion;
+    // En el inicio no hay descripción: se lee en la página de la actividad
+    if ($("act-desc")) $("act-desc").textContent = act.descripcion;
     var ver = $("act-ver");
     if (ver) { ver.hidden = !url; if (url) ver.href = url; }
+    // Inicio: el centro de la foto también abre la actividad (mismo destino que "Ver actividad")
+    var centro = $("act-centro");
+    if (centro) { centro.hidden = !url; if (url) centro.href = url; }
 
     var cont = $("act-slides"), dots = $("act-dots");
     cont.textContent = "";
