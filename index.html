@@ -80,7 +80,7 @@
     if (tipo === "back_forward" || (interna && tipo !== "reload")) return;
   } catch (e) {}
   h.classList.add("cargando");
-  setTimeout(function () { h.classList.remove("cargando"); }, 4000);   // nunca tapa la página más de 4 s
+  setTimeout(function () { h.classList.remove("cargando"); }, 2500);   // tope: 2,5 s + 0,5 s de desvanecido = nunca más de 3 s
 })(document.documentElement);
 </script>
 </head>
