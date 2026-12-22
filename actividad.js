@@ -2,6 +2,14 @@
    Sin JavaScript, cada foto sigue siendo un enlace a la imagen completa. */
 (function () {
   "use strict";
+  // Celular: "Ver más" muestra las fotos que siguen a las 6 primeras
+  var mas = document.querySelector(".act-ver-mas"), galeria = document.getElementById("act-galeria");
+  if (mas && galeria) mas.addEventListener("click", function () {
+    galeria.classList.remove("es-plegada");
+    mas.remove();
+    galeria.children[6].focus({ preventScroll: true });
+  });
+
   var enlaces = [].slice.call(document.querySelectorAll("a.act-foto"));
   var visor = document.createElement("dialog");
   if (!enlaces.length || typeof visor.showModal !== "function") return;

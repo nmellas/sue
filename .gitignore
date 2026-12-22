@@ -4,3 +4,5 @@
 node_modules/
 .env
 .env.*
+# Copias que crea macOS/iCloud al sincronizar
+* 2.*

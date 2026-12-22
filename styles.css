@@ -789,9 +789,13 @@ a.act-foto:hover img{opacity:.88;}
 .act-pag-seccion{margin-top:72px;}
 .act-pag-seccion h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 24px;}
 .act-galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.act-ver-mas{display:none;}
 .act-pagina .act-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
 @media (max-width:640px){
 .act-galeria{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+/* Más de 6 fotos: se muestran 6 y el botón "Ver más" (actividad.js) abre el resto */
+.act-galeria.es-plegada .act-foto:nth-child(n+7){display:none;}
+.act-galeria.es-plegada + .act-ver-mas{display:flex;justify-content:center;width:100%;margin-top:16px;cursor:pointer;}
 /* La foto principal va de borde a borde de la pantalla (compensa el margen de .article-container) */
 .act-foto-portada{margin:0 -32px 32px;border-width:1px 0;border-radius:0;}
 .act-pag-seccion{margin-top:56px;}
