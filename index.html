@@ -189,7 +189,7 @@
   (function () {
     var el = document.getElementById("miembros"), h = document.documentElement;
     if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var final = el.textContent, meta = parseInt(final, 10), DURA = 500, visto = false, partio = false;
+    var final = el.textContent, meta = parseInt(final, 10), DURA = 1000, visto = false, partio = false;
     if (!meta) return;
     var desde = Math.round(meta * .57), signo = final.replace(/^\d+/, "");   // 70 → parte de 40
     function poner(k) {   // k va de 0 (inicio) a 1 (final)
