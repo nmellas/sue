@@ -730,7 +730,8 @@ transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 .act-card:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(17,17,17,.5);}
 .act-card-media{position:relative;aspect-ratio:3 / 2;background:var(--paper-2);border-bottom:1px solid var(--line);}
-.act-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+/* Ancladas a la derecha: si se recortan los costados, el logo SUE de la esquina queda entero */
+.act-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:100% 50%;}
 .act-badge{
 position:absolute;left:10px;bottom:10px;
 font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--white);
