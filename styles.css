@@ -96,7 +96,7 @@ margin-bottom:.9em;
 
 /* ============ TICKER ============ */
 .ticker-bar{
-background:#EDE4D4; /* hueso más oscuro que el fondo de la web */
+background:#DCCFB8; /* hueso más oscuro que el fondo de la web */
 color:var(--ink);
 overflow:hidden;
 white-space:nowrap;
@@ -115,7 +115,7 @@ letter-spacing:.04em;
    para retomar la animación entre páginas podía hacer que, al reanudarse,
    la cinta saltara a una posición distinta de la que tenía al pausarse. */
 .ticker-track span{opacity:.9;}
-.ticker-track span b{color:var(--gold);font-weight:600;}
+.ticker-track span b{color:#8F6812;font-weight:600;}
 @keyframes ticker{
 from{transform:translateX(0);}
 to{transform:translateX(-50%);}
