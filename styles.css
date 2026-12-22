@@ -16,6 +16,7 @@
 --gold:       #b98a1f;
 --gold-txt:   #8c6712; /* dorado más oscuro, para letra chica sobre fondo claro */
 --line:       #c9cdb6;
+--hueso-2:    #E6DBC8; /* Hueso más oscuro que el fondo: líneas y fondo de las cuadrículas */
 --white:      #fbfbf6;
 --negroclaro: #111111;
 
@@ -396,7 +397,7 @@ text-transform:uppercase;letter-spacing:.08em;
 /* ============ CARDS GRID (areas) ============ */
 .card-grid{
 display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-background:var(--line);border:1px solid var(--line);
+background:var(--hueso-2);border:1px solid var(--hueso-2);
 }
 .card{
 background:var(--white);padding:28px 22px;
@@ -471,15 +472,15 @@ box-shadow:0 0 0 4px var(--paper);
 }
 
 /* ============ TEAM (quienes somos) ============ */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hueso-2);border:1px solid var(--hueso-2);}
 .team-grid-top{
 display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
-background:var(--line);border:1px solid var(--line);
+background:var(--hueso-2);border:1px solid var(--hueso-2);
 margin-bottom:24px;
 }
 .team-grid-bottom{
 display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-background:var(--line);border:1px solid var(--line);
+background:var(--hueso-2);border:1px solid var(--hueso-2);
 }
 @media (max-width:880px){
 .team-grid-bottom{grid-template-columns:repeat(2,1fr);}
@@ -593,7 +594,7 @@ text-align:center;
 /* ---- publicar: pasos ---- */
 .publish-steps{
 display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
-background:var(--line);border:1px solid var(--line);margin-bottom:32px;
+background:var(--hueso-2);border:1px solid var(--hueso-2);margin-bottom:32px;
 }
 .publish-steps div{background:var(--white);padding:22px 20px;}
 .publish-steps .n{
@@ -1106,10 +1107,8 @@ color:var(--ink-soft);white-space:pre-wrap;
 /* ============ PÁGINAS INTERNAS (una publicación o una actividad) ============
    El texto va en negro para leer con comodidad; el rojo queda como acento. */
 body:is([data-page="publicaciones"],[data-page="actividades"]) .article-container{--ink-soft:#262220;--ink-faint:#6f635b;color:var(--ink-soft);}
-/* Publicaciones: subtítulos en rojo y una línea roja bajo el encabezado */
+/* Publicaciones: línea roja bajo el encabezado */
 body[data-page="publicaciones"] .article-header{border-bottom-color:var(--brick);}
-body[data-page="publicaciones"] .article-body :is(h2,h3,h4,h5,h6),
-body[data-page="publicaciones"] .article-recuadro h4{color:var(--brick);}
 
 /* ============ PAGE HEADER (subpages) ============ */
 .page-head{padding:88px 0 64px;border-bottom:1px solid var(--line);}
