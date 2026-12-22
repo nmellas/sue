@@ -540,9 +540,9 @@ display:flex;align-items:center;justify-content:center;
 min-height:120px;
 transition:opacity .15s ease;
 }
-/* Al pasar el mouse, el logo se levanta un poco y proyecta sombra (sigue su silueta, sin recuadro) */
+/* Al pasar el mouse, el logo se levanta un poco y se le dibuja un contorno rojo (sigue su silueta, sin recuadro) */
 .org-logos img{transition:transform .3s cubic-bezier(.22,1,.36,1), filter .3s ease;}
-.org-logos a:hover img, .org-logos a:focus-visible img{transform:translateY(-6px);filter:drop-shadow(0 9px 6px rgba(17,17,17,.32));}
+.org-logos a:hover img, .org-logos a:focus-visible img{transform:translateY(-6px);filter:drop-shadow(1px 0 0 var(--brick)) drop-shadow(-1px 0 0 var(--brick)) drop-shadow(0 1px 0 var(--brick)) drop-shadow(0 -1px 0 var(--brick));}
 @media (prefers-reduced-motion:reduce){.org-logos a:hover img, .org-logos a:focus-visible img{transform:none;}}
 /* Cada logo lleva su ancho en el HTML para que todos pesen visualmente lo mismo */
 .org-logos img{max-width:100%;height:auto;}
