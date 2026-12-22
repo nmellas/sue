@@ -149,9 +149,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // Una sola pieza en dos colores (sin una capa debajo de otra), para que no asome un filo claro
   estilo.textContent =
     // Separada del borde y con tope: empieza bajo la barra superior y termina antes del borde inferior.
-    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:3px;z-index:40;pointer-events:none;border-radius:2px;background:linear-gradient(#CD1729 var(--avance,0%),#E6DBC8 0);box-shadow:0 0 5px rgba(50,0,6,.3);}" +
+    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:2px;z-index:40;pointer-events:none;border-radius:2px;background:linear-gradient(#CD1729 var(--avance,0%),#E6DBC8 0);box-shadow:0 0 2px rgba(50,0,6,.3);}" +
     "@media (min-width:1300px){.avance{left:28px;}}" +
-    "@media (max-width:700px){.avance{left:10px;top:136px;bottom:44px;width:2px;}}" +
+    "@media (max-width:700px){.avance{left:10px;top:136px;bottom:44px;width:1px;}}" +
     "@media print{.avance{display:none;}}";
   document.head.appendChild(estilo);
 
