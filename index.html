@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUE — Sociedad Universitaria de Economía</title>
 <meta name="description" content="Organización estudiantil universitaria, independiente y pluralista. Investigamos, publicamos y debatimos sobre economía para llevar el análisis riguroso más allá del aula.">
-<link rel="stylesheet" href="styles.css?v=42">
+<link rel="stylesheet" href="styles.css?v=51">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -157,32 +157,32 @@
     </div>
   </section>
 
-  <!-- ÚLTIMA ACTIVIDAD (se oculta sola si todavía no hay actividades) -->
-  <section class="section" id="act-home" hidden>
-    <div class="container">
-      <div class="act-portada" id="act-showcase">
-        <div class="act-info act-portada-texto">
-          <div>
+  <!-- ÚLTIMA ACTIVIDAD. Lo que está entre PORTADA y /PORTADA lo escribe scripts/generar-actividades.mjs: no editar a mano. -->
+  <section class="section act-plena" id="act-home">
+    <div id="act-showcase">
+      <div class="act-stage" id="act-stage" tabindex="0" aria-roledescription="carrusel" aria-label="Última actividad y anteriores">
+        <!-- Se oculta hasta que la foto esté lista (portada.js); si algo falla, se muestra igual a los 5 s -->
+        <script>(function(s){s.classList.add("is-cargando");setTimeout(function(){s.classList.remove("is-cargando")},5000)})(document.getElementById("act-stage"))</script>
+<!--PORTADA-->
+        <div class="act-slides" id="act-slides"><div class="act-slide is-active"><img src="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg" srcset="img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg 800w, img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg 1600w" sizes="(max-width: 820px) 200vw, 100vw" alt="Así vivimos el 1.er Encuentro Universitario de Economía" width="1600" height="1000" decoding="async" fetchpriority="high"></div></div>
+        <a class="act-centro" id="act-centro" href="a/asi-vivimos-el-1-er-encuentro-universitario-de-economia.html" tabindex="-1" aria-hidden="true" draggable="false"></a>
+        <div class="act-plena-texto" id="act-texto" aria-live="polite">
+          <div class="container">
             <span class="eyebrow" id="act-etiqueta">Última actividad</span>
-            <h2 id="act-titulo"></h2>
-            <time class="act-fecha" id="act-fecha"></time>
-          </div>
-          <p class="act-enlaces">
-            <a class="act-link" id="act-ver" hidden>Ver actividad →</a>
-            <a class="act-link" href="actividades.html">Ver todas las actividades →</a>
-          </p>
-        </div>
-        <div class="act-stage" id="act-stage" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de la última actividad">
-          <div class="act-slides" id="act-slides"></div>
-          <a class="act-centro" id="act-centro" tabindex="-1" aria-hidden="true" draggable="false" hidden></a>
-          <button type="button" class="act-arrow act-prev" id="act-prev" aria-label="Foto anterior">&#8249;</button>
-          <button type="button" class="act-arrow act-next" id="act-next" aria-label="Foto siguiente">&#8250;</button>
-          <div class="act-bar">
-            <div class="act-dots" id="act-dots"></div>
-            <button type="button" class="act-pausa" id="act-pausa" aria-pressed="false" aria-label="Pausar las fotos" title="Pausar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2h2.9v9.6H2zM7.1 1.2H10v9.6H7.1z"/></svg></button>
+            <h2 id="act-titulo"><a href="a/asi-vivimos-el-1-er-encuentro-universitario-de-economia.html">Así vivimos el 1.er Encuentro Universitario de Economía</a></h2>
+            <time class="act-fecha" id="act-fecha" datetime="2026-10-27">27 de octubre de 2026</time>
           </div>
         </div>
-        <p class="act-contador" id="act-contador" aria-live="polite"></p>
+        <script type="application/json" id="act-datos">[{"titulo":"Así vivimos el 1.er Encuentro Universitario de Economía","fecha":"2026-10-27","fechaTexto":"27 de octubre de 2026","url":"a/asi-vivimos-el-1-er-encuentro-universitario-de-economia.html","src":"img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1.jpg","src800":"img/actividades/asi-vivimos-el-1-er-encuentro-universitario-de-economia-1-800.jpg","ancho":1600,"alto":1000},{"titulo":"Conversamos del último IPoM con el consejero del Banco Central Luis Felipe Céspedes","fecha":"2026-09-23","fechaTexto":"23 de septiembre de 2026","url":"a/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-central-luis.html","src":"img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1.jpg","src800":"img/actividades/conversamos-del-ultimo-ipom-con-el-consejero-del-banco-1-800.jpg","ancho":1600,"alto":2133},{"titulo":"Conversatorio sobre Desempleo junto al profesor Dante Contreras","fecha":"2026-09-03","fechaTexto":"3 de septiembre de 2026","url":"a/conversatorio-sobre-desempleo-junto-al-profesor-dante-contreras.html","src":"img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1.jpg","src800":"img/actividades/conversatorio-sobre-desempleo-junto-al-profesor-dante-1-800.jpg","ancho":1600,"alto":1067},{"titulo":"La Sociedad Universitaria de Economía visitó el Banco Central de Chile","fecha":"2026-08-28","fechaTexto":"28 de agosto de 2026","url":"a/la-sociedad-universitaria-de-economia-visito-el-banco-central-de-chile.html","src":"img/actividades/la-sociedad-universitaria-de-economia-visito-el-banco-1.jpg","src800":"img/actividades/la-sociedad-universitaria-de-economia-visito-el-banco-1-800.jpg","ancho":1600,"alto":900},{"titulo":"Presentación y lanzamiento de la Sociedad Universitaria de Economía junto a José de Gregorio","fecha":"2026-06-18","fechaTexto":"18 de junio de 2026","url":"a/presentacion-y-lanzamiento-de-la-sociedad-universitaria-de-economia.html","src":"img/actividades/presentacion-y-lanzamiento-de-la-sociedad-universitaria-de-1.jpg","src800":"img/actividades/presentacion-y-lanzamiento-de-la-sociedad-universitaria-de-1-800.jpg","ancho":1600,"alto":1067}]</script>
+<!--/PORTADA-->
+        <button type="button" class="act-arrow act-prev" id="act-prev" aria-label="Actividad más reciente" hidden>&#8249;</button>
+        <button type="button" class="act-arrow act-next" id="act-next" aria-label="Actividad anterior" hidden>&#8250;</button>
+      </div>
+      <script src="portada.js?v=1"></script>
+      <div class="container act-plena-pie">
+        <p class="act-enlaces">
+          <a class="act-link" href="actividades.html">Ver todas las actividades →</a>
+        </p>
       </div>
     </div>
   </section>
@@ -359,8 +359,6 @@
 <script src="indicators.js"></script>
 <script src="fotos-drive.js"></script>
 <script src="publicaciones-data.js?v=2"></script>
-<script src="actividades-paginas.js"></script>
-<script src="actividades-data.js?v=9"></script>
 <script src="script.js?v=2"></script>
 <script>
 /* Última publicación en el inicio */

@@ -10,6 +10,8 @@
    - Usa actividad.html como plantilla.
    - Escribe actividades-paginas.js: qué actividades ya tienen página. Las
      tarjetas solo enlazan a páginas que existen.
+   - Escribe en index.html la portada con las últimas actividades (entre
+     <!--PORTADA--> y <!--/PORTADA-->), para que la foto cargue de inmediato.
    - Si se corrige un título, la dirección anterior sigue funcionando
      (historial en a/_direcciones.json).
    ========================================================================== */
@@ -181,4 +183,31 @@ await writeFile(new URL("actividades-paginas.js", RAIZ),
   "/* Generado por scripts/generar-actividades.mjs: no editar a mano.\n" +
   "   Actividades que ya tienen página propia (título|fecha → dirección). */\n" +
   "window.SUE_ACTIVIDADES = " + JSON.stringify(paginas, null, 1) + ";\n");
+/* ---------- Portada del inicio ---------- */
+const MAX_PORTADA = 5;   // cuántas actividades se recorren con las flechas
+const ultimas = actividades.slice(0, MAX_PORTADA).map((a) => {
+  const f = a.fotos[0] || {};
+  return { titulo: a.titulo, fecha: a.fecha, fechaTexto: fechaTexto(a.fecha), url: a.url,
+    src: f.src || "", src800: f.src800 || "", ancho: f.ancho || null, alto: f.alto || null };
+});
+const u = ultimas[0];
+const vertical = u && u.ancho && u.alto && u.ancho / u.alto < 1.3;
+const portada = (u ? `        <div class="act-slides" id="act-slides"><div class="act-slide is-active">` +
+  (u.src ? img(actividades[0].fotos[0], u.titulo, "(max-width: 820px) 200vw, 100vw",
+    ' fetchpriority="high"' + (vertical ? ' style="object-position:50% 50%"' : "")) : "") + `</div></div>
+        <a class="act-centro" id="act-centro" href="${u.url}" tabindex="-1" aria-hidden="true" draggable="false"></a>
+        <div class="act-plena-texto" id="act-texto" aria-live="polite">
+          <div class="container">
+            <span class="eyebrow" id="act-etiqueta">Última actividad</span>
+            <h2 id="act-titulo"><a href="${u.url}">${esc(u.titulo)}</a></h2>
+            <time class="act-fecha" id="act-fecha" datetime="${u.fecha}">${u.fechaTexto}</time>
+          </div>
+        </div>
+` : "") + `        <script type="application/json" id="act-datos">${JSON.stringify(ultimas).replace(/</g, "\\u003c")}</script>
+`;
+const inicio = await leer("index.html");
+const MARCAS = /(<!--PORTADA-->\n)[\s\S]*?(<!--\/PORTADA-->)/;
+if (!MARCAS.test(inicio)) throw new Error("index.html no tiene las marcas <!--PORTADA--> y <!--/PORTADA-->");
+await writeFile(new URL("index.html", RAIZ), inicio.replace(MARCAS, (_, a, b) => a + portada + b));
+
 console.log(`Actividades generadas: ${actividades.length}`);

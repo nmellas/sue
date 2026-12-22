@@ -794,21 +794,42 @@ border:1px dashed var(--line);border-radius:2px;padding:36px 28px;text-align:cen
 @media (hover:none){.act-arrow{opacity:1;}}
 @media (max-width:820px){.act-showcase{grid-template-columns:1fr;gap:28px;}}
 
-/* Última actividad en el inicio: título y enlaces arriba, una sola foto a todo el ancho abajo */
-.act-portada-texto{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-bottom:32px;}
-.act-portada-texto h2{font-size:clamp(30px,4vw,50px);line-height:1.1;margin:0 0 .4em;text-wrap:balance;}
-.act-portada-texto .act-fecha{margin-bottom:0;}
-.act-portada-texto .act-enlaces{flex:none;margin:0;}
-.act-portada .act-stage{aspect-ratio:16 / 9;}
-/* Zona que abre la actividad: deja libres las franjas de las flechas (lados) y la de pausa y puntos (abajo) */
-.act-centro{position:absolute;z-index:2;top:0;left:80px;right:80px;bottom:84px;}
-.act-centro[hidden]{display:none;}
-.act-portada .act-contador{margin:.9em 0 0;min-height:1.2em;}
+/* Última actividad en el inicio: foto de borde a borde con el título encima */
+#act-home.act-plena{padding:0 0 40px;}
+.act-plena .act-stage{aspect-ratio:2.3 / 1;width:100%;max-height:calc(100svh - 100px);border:0;border-radius:0;}
+/* 92%: recorta también un poco abajo, sin llegar a cortar el logo SUE de la esquina */
+.act-plena .act-slide img{object-position:50% 92%;}
+.act-plena .act-arrow{opacity:1;}
+.act-plena .act-arrow[hidden]{display:none;}
+/* Aparición suave: foto y título entran juntos cuando la foto está lista (portada.js) */
+.act-plena .act-slide{background:var(--negroclaro);transition-duration:.6s;}
+.act-plena .act-slide img{transition:opacity .7s ease;}
+.act-plena .act-slide img.espera{opacity:0;}
+.act-plena .act-slides, .act-plena-texto, .act-plena .act-arrow{transition:opacity .9s ease;}
+.act-plena .is-cargando .act-slides, .act-plena .is-cargando .act-plena-texto, .act-plena .is-cargando .act-arrow{opacity:0;}
+.act-plena-texto .container{transition:opacity .25s ease;}
+.act-plena-texto.cambiando .container{opacity:0;}
+@media (prefers-reduced-motion:reduce){.act-plena .act-stage *{transition:none !important;}}
+.act-plena-texto{
+position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;
+padding:140px 0 44px;background:linear-gradient(transparent, rgba(17,17,17,.64) 130px, rgba(17,17,17,.82));
+}
+.act-plena-texto .container{width:100%;}
+.act-plena-texto .eyebrow, .act-plena-texto .act-fecha{color:var(--white);}
+.act-plena-texto h2{font-size:clamp(28px,3.5vw,46px);line-height:1.08;max-width:62%;margin:0 0 .35em;color:var(--white);text-wrap:balance;}
+.act-plena-texto .act-fecha{margin:0;}
+.act-plena-texto a{pointer-events:auto;}
+.act-plena-pie{display:flex;justify-content:flex-end;padding-top:22px;}
+.act-plena-pie .act-enlaces{margin:0;}
+/* Zona que abre la actividad: deja libres las franjas de las flechas */
+.act-centro{position:absolute;z-index:1;top:0;left:80px;right:80px;bottom:0;}
 @media (max-width:820px){
-.act-portada-texto{display:block;margin-bottom:24px;}
-.act-portada-texto .act-enlaces{margin-top:1.3em;}
-/* de borde a borde: los -28px anulan el margen lateral de .container */
-.act-portada .act-stage{aspect-ratio:16 / 10;margin:0 -28px;border-left:0;border-right:0;border-radius:0;}
+/* más alta; el encuadre deja fuera el logo de la esquina completo, en vez de cortarlo */
+.act-plena .act-stage{aspect-ratio:4 / 5;}
+.act-plena .act-slide img{object-position:42% 100%;}
+.act-plena .act-arrow{top:19%;} /* arriba, para no tapar los títulos largos */
+.act-plena-texto{padding:130px 0 28px;}
+.act-plena-texto h2{max-width:none;font-size:clamp(25px,6.8vw,36px);}
 }
 
 /* ============ CONTACT ============ */
