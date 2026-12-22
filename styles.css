@@ -792,21 +792,17 @@ a.act-foto:hover img{opacity:.88;}
 .act-pag-seccion{margin-top:72px;}
 .act-pag-seccion h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 24px;}
 .act-galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
-.act-ver-mas{display:none;}
-/* Computador: con más de 9 fotos se muestran 9 y el botón "Ver más" (actividad.js) abre el resto */
-@media (min-width:641px){
-.act-galeria.es-larga.es-plegada .act-foto:nth-child(n+10){display:none;}
-.act-galeria.es-larga.es-plegada + .act-ver-mas{display:flex;width:fit-content;margin:24px auto 0;}
-}
+/* Más de 6 fotos: se muestran 6 y "Ver más" (actividad.js) abre el resto */
+.act-galeria.es-plegada .act-foto:nth-child(n+7){display:none;}
+/* "Ver más" / "Plegar": texto subrayado, a la derecha bajo la última foto */
+.act-ver-mas{display:block;position:relative;width:fit-content;margin:16px 0 0 auto;}
+.act-ver-mas::after{content:"";position:absolute;inset:-12px;} /* zona de toque más cómoda */
 .act-ver-todas{margin:32px 0 0;text-align:center;}
 .act-pagina .act-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
 @media (max-width:640px){
 .act-galeria{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 .act-ver-todas{margin-top:24px;}
 .act-ver-todas .btn{display:flex;justify-content:center;}
-/* Más de 6 fotos: se muestran 6 y el botón "Ver más" (actividad.js) abre el resto */
-.act-galeria.es-plegada .act-foto:nth-child(n+7){display:none;}
-.act-galeria.es-plegada + .act-ver-mas{display:flex;justify-content:center;width:100%;margin-top:16px;cursor:pointer;}
 /* La foto principal va de borde a borde de la pantalla (compensa el margen de .article-container) */
 .act-foto-portada{margin:0 -32px 32px;border-width:1px 0;border-radius:0;}
 .act-pag-seccion{margin-top:56px;}
