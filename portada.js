@@ -65,7 +65,7 @@
       v.classList.toggle("is-active", i === n);
       v.setAttribute("aria-hidden", i === n ? "false" : "true");
     });
-    $("act-etiqueta").textContent = n === 0 ? "Última actividad" : "Actividad anterior";
+    $("act-etiqueta").style.visibility = n === 0 ? "" : "hidden";   // "Última actividad" solo en la más reciente
     enlace.href = a.url;
     enlace.textContent = a.titulo;
     tit.textContent = "";
