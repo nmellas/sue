@@ -40,7 +40,7 @@
       img.alt = a.titulo;
       if (a.ancho && a.alto) {
         img.width = a.ancho; img.height = a.alto;
-        if (a.ancho / a.alto < 1.3) img.style.objectPosition = "50% 50%";   // verticales: centradas
+        if (a.encuadre) img.style.objectPosition = a.encuadre;   // lo define generar-actividades.mjs
       }
       img.className = "espera";
       img.sizes = "(max-width: 820px) 200vw, 100vw";

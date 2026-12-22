@@ -118,9 +118,17 @@ for (const a of actividades) {
 }
 
 /* ---------- Piezas de la página ---------- */
+// Qué parte de la foto se ve cuando la web la recorta. Las horizontales siguen el
+// estilo general (ancladas abajo, por el logo); las verticales se centran. Si en una
+// foto alguien queda fuera, se agrega aquí su id de Drive: 0% = arriba, 100% = abajo.
+const ENCUADRES = {
+  "12PL5tsozjMJF86nHMlK6BfajgkyYi1hc": "50% 64%",   // conversación con Luis Felipe Céspedes
+};
+const encuadre = (f) => ENCUADRES[f.id] || (f.ancho && f.alto && f.ancho / f.alto < 1.3 ? "50% 50%" : "");
+
 const img = (f, alt, sizes, extra = "") =>
   `<img src="${esc(f.src800)}"${f.src800 !== f.src ? ` srcset="${esc(f.src800)} 800w, ${esc(f.src)} 1600w" sizes="${sizes}"` : ""}` +
-  ` alt="${esc(alt)}"${f.ancho && f.alto ? ` width="${f.ancho}" height="${f.alto}"` : ""} decoding="async"${extra}>`;
+  ` alt="${esc(alt)}"${f.ancho && f.alto ? ` width="${f.ancho}" height="${f.alto}"` : ""}${encuadre(f) ? ` style="object-position:${encuadre(f)}"` : ""} decoding="async"${extra}>`;
 
 const foto = (a, i, clase, sizes, extra) =>
   `<a class="act-foto${clase}" href="${esc(a.fotos[i].src)}" aria-label="Ampliar foto ${i + 1} de ${a.fotos.length}">` +
@@ -188,13 +196,12 @@ const MAX_PORTADA = 5;   // cuántas actividades se recorren con las flechas
 const ultimas = actividades.slice(0, MAX_PORTADA).map((a) => {
   const f = a.fotos[0] || {};
   return { titulo: a.titulo, fecha: a.fecha, fechaTexto: fechaTexto(a.fecha), url: a.url,
-    src: f.src || "", src800: f.src800 || "", ancho: f.ancho || null, alto: f.alto || null };
+    src: f.src || "", src800: f.src800 || "", ancho: f.ancho || null, alto: f.alto || null, encuadre: encuadre(f) };
 });
 const u = ultimas[0];
-const vertical = u && u.ancho && u.alto && u.ancho / u.alto < 1.3;
 const portada = (u ? `        <div class="act-slides" id="act-slides"><div class="act-slide is-active">` +
   (u.src ? img(actividades[0].fotos[0], u.titulo, "(max-width: 820px) 200vw, 100vw",
-    ' fetchpriority="high"' + (vertical ? ' style="object-position:50% 50%"' : "")) : "") + `</div></div>
+    ' fetchpriority="high"') : "") + `</div></div>
         <a class="act-centro" id="act-centro" href="${u.url}" tabindex="-1" aria-hidden="true" draggable="false"></a>
         <div class="act-plena-texto" id="act-texto" aria-live="polite">
           <div class="container">
