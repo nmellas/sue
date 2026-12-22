@@ -145,7 +145,7 @@ for (const a of actividades) {
   const resumen = recortar(a.descripcion.replace(/\s+/g, " ") || "Actividad de la Sociedad Universitaria de Economía.", 200);
   const portada = a.fotos[0] ? new URL(a.fotos[0].src, BASE).href : BASE + "og-image.jpg";
   const otras = actividades.filter((o) => o !== a).slice(0, 3);
-  // Igual que paginaPropia() en actividades-data.js
+  // La actividad del 1.er Encuentro enlaza a los videos, que están en el programa de encuentro.html
   const encuentro = sinTildes(a.titulo).includes("encuentro");
 
   const datos = {
@@ -156,7 +156,7 @@ for (const a of actividades) {
     FECHA: hora(a),
     PORTADA: a.fotos.length ? foto(a, 0, " act-foto-portada", "(max-width: 900px) 100vw, 840px", ' fetchpriority="high"') : "",
     TEXTO: parrafos(a.descripcion),
-    ENLACE: encuentro ? `<p class="act-pag-enlace"><a class="btn btn-primary" href="encuentro.html">Ver el 1.er Encuentro</a></p>` : "",
+    ENLACE: encuentro ? `<p class="act-pag-enlace"><a class="btn btn-primary" href="encuentro.html#programa">Ver repeticiones</a></p>` : "",
     GALERIA: a.fotos.length > 1
       ? `<section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria">` +
         a.fotos.slice(1).map((_, i) => foto(a, i + 1, "", "(max-width: 640px) 50vw, 270px", ' loading="lazy"')).join("\n") + `</div></section>`

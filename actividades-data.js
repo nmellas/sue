@@ -217,11 +217,6 @@
     b.setAttribute("aria-pressed", pausaUsuario ? "true" : "false");
   }
 
-  // Actividades con página propia: si el título nombra el Encuentro, se enlaza a su página
-  function paginaPropia(act) {
-    return normalizar(act.titulo).indexOf("encuentro") !== -1 ? { href: "encuentro.html", texto: "Ver el 1.er Encuentro" } : null;
-  }
-
   // Página de la actividad (a/titulo.html). La crea scripts/generar-actividades.mjs y la anota en
   // actividades-paginas.js; mientras no exista (los primeros minutos), no se enlaza.
   function paginaActividad(act) {
@@ -237,12 +232,8 @@
     f.textContent = textoFecha(act.fecha);
     f.setAttribute("datetime", isoFecha(act.fecha));
     $("act-desc").textContent = act.descripcion;
-    var pag = paginaPropia(act), ev = $("act-evento");
-    if (!ev) { ev = el("p"); ev.id = "act-evento"; $("act-desc").parentNode.insertBefore(ev, $("act-desc").nextSibling); }
-    ev.textContent = "";
-    ev.hidden = !pag && !url;
-    if (pag) { var a = el("a", "btn btn-primary", pag.texto); a.href = pag.href; ev.appendChild(a); }
-    if (url) { var av = el("a", "act-link", "Ver actividad →"); av.href = url; ev.appendChild(av); }
+    var ver = $("act-ver");
+    if (ver) { ver.hidden = !url; if (url) ver.href = url; }
 
     var cont = $("act-slides"), dots = $("act-dots");
     cont.textContent = "";
@@ -360,8 +351,6 @@
         acciones.appendChild(ver);
       }
     }
-    var pagina = paginaPropia(act);
-    if (pagina) { var ir = el("a", "act-link", pagina.texto); ir.href = pagina.href; acciones.appendChild(ir); }
     body.appendChild(acciones);
     art.appendChild(body);
 
