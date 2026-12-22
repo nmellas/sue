@@ -679,43 +679,14 @@ opacity:0;transition:opacity .2s ease, background .15s ease;
 .act-prev{left:14px;}
 .act-next{right:14px;}
 .act-stage:hover .act-arrow, .act-stage:focus-within .act-arrow{opacity:1;}
-.act-arrow:focus-visible, .act-pausa:focus-visible, .act-dots button:focus-visible{outline:2px solid var(--white);outline-offset:2px;}
-.act-bar{
-position:absolute;left:0;right:0;bottom:0;z-index:2;
-display:flex;align-items:center;justify-content:flex-start;gap:12px;
-padding:36px 16px 14px;background:linear-gradient(transparent, rgba(17,17,17,.55));
-}
-/* Puntos del carrusel: una sola fila que se desliza (como en Instagram).
-   Se ven como máximo ~8; los más lejanos al actual se achican. */
-.act-dots{
-display:flex;flex-wrap:nowrap;gap:0;position:relative;
-max-width:136px;overflow:hidden;scrollbar-width:none;
-}
-.act-dots::-webkit-scrollbar{display:none;}
-.act-dots button{flex:0 0 16px;width:16px;height:20px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;transition:flex-basis .3s ease;}
-.act-dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:rgba(251,251,246,.55);transition:width .3s ease,height .3s ease,background-color .3s ease;}
-.act-dots button[data-d="2"]::before{width:5px;height:5px;}
-.act-dots button[data-d="3"]::before{width:3px;height:3px;}
-.act-dots button[aria-current="true"]{flex-basis:26px;}
-.act-dots button[aria-current="true"]::before{width:18px;background:var(--white);}
-.act-pausa{
-flex:0 0 auto;width:34px;height:34px;padding:0;display:grid;place-items:center;color:var(--white);cursor:pointer;
-background:rgba(17,17,17,.35);border:1px solid rgba(251,251,246,.6);border-radius:50%;transition:background .15s ease;
-}
-.act-pausa{order:-1;}  /* a la izquierda: el logo SUE de las fotos va abajo a la derecha */
-.act-pausa:hover{background:rgba(17,17,17,.6);}
-.act-pausa svg{width:12px;height:12px;fill:currentColor;display:block;}
-.act-stage.is-empty .act-arrow, .act-stage.is-empty .act-bar,
-.act-stage.is-single .act-arrow, .act-stage.is-single .act-bar{display:none;}
-
+.act-arrow:focus-visible{outline:2px solid var(--white);outline-offset:2px;}
 .act-info h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 .3em;}
 .act-fecha{
 display:block;margin:0 0 1.1em;
 font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);
 }
-.act-desc{white-space:pre-line;margin:0;}
+.act-desc{white-space:pre-line;margin:0;font-size:14.5px;}
 .act-media{min-width:0;}
-.act-media .act-contador{margin:.9em 0 0;min-height:1.2em;}
 .act-contador{
 margin:1.4em 0 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);
 font-variant-numeric:tabular-nums;

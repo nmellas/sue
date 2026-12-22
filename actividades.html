@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Actividades — SUE</title>
 <meta name="description" content="Conversatorios, debates y formaciones organizados por la Sociedad Universitaria de Economía.">
-<link rel="stylesheet" href="styles.css?v=76">
+<link rel="stylesheet" href="styles.css?v=77">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -65,19 +65,10 @@
     <div class="container">
       <p id="act-estado" class="act-contador" role="status">Cargando actividades…</p>
 
-      <!-- Última actividad: carrusel de fotos -->
+      <!-- Última actividad: solo su foto principal -->
       <div class="act-showcase" id="act-showcase" hidden>
         <div class="act-media">
-        <div class="act-stage" id="act-stage" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de la actividad">
-          <div class="act-slides" id="act-slides"></div>
-          <button type="button" class="act-arrow act-prev" id="act-prev" aria-label="Foto anterior">&#8249;</button>
-          <button type="button" class="act-arrow act-next" id="act-next" aria-label="Foto siguiente">&#8250;</button>
-          <div class="act-bar">
-            <div class="act-dots" id="act-dots"></div>
-            <button type="button" class="act-pausa" id="act-pausa" aria-pressed="false" aria-label="Pausar las fotos" title="Pausar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2h2.9v9.6H2zM7.1 1.2H10v9.6H7.1z"/></svg></button>
-          </div>
-        </div>
-        <p class="act-contador" id="act-contador" aria-live="polite"></p>
+          <div class="act-stage" id="act-stage"></div>
         </div>
         <div class="act-info">
           <span class="eyebrow" id="act-etiqueta">Última actividad</span>
@@ -183,7 +174,7 @@
 <script src="indicators.js"></script>
 <script src="fotos-drive.js"></script>
 <script src="actividades-paginas.js"></script>
-<script src="actividades-data.js?v=6"></script>
+<script src="actividades-data.js?v=7"></script>
 <script src="script.js?v=7"></script>
 </body>
 </html>
