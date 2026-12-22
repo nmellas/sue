@@ -177,11 +177,45 @@
         <span class="label">Año de fundación</span>
       </div>
       <div class="stat">
-        <span class="num">70+</span>
+        <span class="num" id="miembros">70+</span>
         <span class="label">Miembros activos</span>
       </div>
     </div>
   </section>
+  <script>
+  /* Los miembros activos suben hasta el número escrito arriba (para cambiarlo, edita solo ese número):
+     parten un poco más abajo y difuminados, y terminan nítidos. Empieza cuando la cifra está a la
+     vista y ya se retiró la pantalla de carga. */
+  (function () {
+    var el = document.getElementById("miembros"), h = document.documentElement;
+    if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var final = el.textContent, meta = parseInt(final, 10), DURA = 500, visto = false, partio = false;
+    if (!meta) return;
+    var desde = Math.round(meta * .57), signo = final.replace(/^\d+/, "");   // 70 → parte de 40
+    function poner(k) {   // k va de 0 (inicio) a 1 (final)
+      el.textContent = k < 1 ? Math.round(desde + (meta - desde) * k) + signo : final;
+      el.style.filter = k < 1 ? "blur(" + (7 * (1 - k)).toFixed(2) + "px)" : "";
+      el.style.opacity = k < 1 ? (.2 + .8 * k).toFixed(3) : "";
+    }
+    function partir() {
+      if (partio || !visto || h.classList.contains("cargando")) return;
+      partio = true;
+      var t0 = 0;
+      setTimeout(function () { requestAnimationFrame(function paso(t) {
+        t0 = t0 || t;
+        var k = Math.min(1, (t - t0) / DURA);
+        poner(1 - Math.pow(1 - k, 2));   // rápido al principio, lento al llegar
+        if (k < 1) requestAnimationFrame(paso);
+      }); }, 250);   // lo justo para que no ocurra tapado por la pantalla de carga al desvanecerse
+    }
+    poner(0);
+    new IntersectionObserver(function (en, io) {
+      if (!en[en.length - 1].isIntersecting) return;
+      io.disconnect(); visto = true; partir();
+    }, { threshold: .6 }).observe(el);
+    new MutationObserver(partir).observe(h, { attributes: true, attributeFilter: ["class"] });
+  })();
+  </script>
 
   <!-- ÚLTIMA ACTIVIDAD. Lo que está entre PORTADA y /PORTADA lo escribe scripts/generar-actividades.mjs: no editar a mano. -->
   <section class="section act-plena" id="act-home">
@@ -274,30 +308,6 @@
     </div>
   </section>
 
-  <!-- SIMULADOR -->
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <span class="eyebrow">Simulador</span>
-      <div class="doc-teaser sim-teaser">
-        <svg class="sim-ico" viewBox="0 0 96 88" xmlns="http://www.w3.org/2000/svg" fill="#bf0d1f" aria-hidden="true">
-          <path d="M48 5 90 28H6Z"/>
-          <rect x="11" y="31" width="74" height="6" rx="1"/>
-          <rect x="18" y="40" width="8" height="30"/>
-          <rect x="34" y="40" width="8" height="30"/>
-          <rect x="54" y="40" width="8" height="30"/>
-          <rect x="70" y="40" width="8" height="30"/>
-          <rect x="9" y="72" width="78" height="6" rx="1"/>
-          <rect x="4" y="80" width="88" height="6" rx="1"/>
-        </svg>
-        <div>
-          <h3>¿Te atreves a ser el Banco Central?</h3>
-          <p>Decide la tasa de interés durante dos años, enfrenta shocks de la economía chilena y comprueba si logras llevar la inflación a la meta.</p>
-        </div>
-        <a class="btn btn-primary" href="simulador.html">Jugar ahora →</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ORGANIZACIONES -->
   <section class="section" style="padding-top:0;">
     <div class="container section-head">
@@ -333,6 +343,30 @@
           </a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <span class="eyebrow">Simulador</span>
+      <div class="doc-teaser sim-teaser">
+        <svg class="sim-ico" viewBox="0 0 96 88" xmlns="http://www.w3.org/2000/svg" fill="#bf0d1f" aria-hidden="true">
+          <path d="M48 5 90 28H6Z"/>
+          <rect x="11" y="31" width="74" height="6" rx="1"/>
+          <rect x="18" y="40" width="8" height="30"/>
+          <rect x="34" y="40" width="8" height="30"/>
+          <rect x="54" y="40" width="8" height="30"/>
+          <rect x="70" y="40" width="8" height="30"/>
+          <rect x="9" y="72" width="78" height="6" rx="1"/>
+          <rect x="4" y="80" width="88" height="6" rx="1"/>
+        </svg>
+        <div>
+          <h3>¿Te atreves a ser el Banco Central?</h3>
+          <p>Decide la tasa de interés durante dos años, enfrenta shocks de la economía chilena y comprueba si logras llevar la inflación a la meta.</p>
+        </div>
+        <a class="btn btn-primary" href="simulador.html">Jugar ahora →</a>
+      </div>
     </div>
   </section>
 
