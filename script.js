@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* ==========================================================================
    Línea de avance — SUE
-   Línea fina en el borde izquierdo de todas las páginas: se llena de rojo de
+   Línea fina a la izquierda de todas las páginas: se llena de rojo de
    arriba hacia abajo según cuánto se ha bajado. En el final queda toda roja
    (también en las páginas tan cortas que no se desplazan).
    ========================================================================== */
@@ -147,9 +147,12 @@ document.addEventListener('DOMContentLoaded', function () {
   "use strict";
   var estilo = document.createElement("style");
   estilo.textContent =
-    ".avance{position:fixed;left:0;top:0;bottom:0;width:4px;z-index:60;pointer-events:none;background:#E6DBC8;border-right:1px solid #FFFAF2;box-sizing:content-box;}" +
+    // Separada del borde y con tope: empieza bajo la barra superior y termina antes del borde inferior.
+    // El contorno claro solo se nota sobre fotos y fondos rojos.
+    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:3px;z-index:40;pointer-events:none;background:#E6DBC8;border-radius:2px;box-shadow:0 0 0 1px rgba(255,250,242,.75);overflow:hidden;}" +
     ".avance i{display:block;height:100%;background:#CD1729;transform:scaleY(0);transform-origin:top;will-change:transform;}" +
-    "@media (max-width:700px){.avance{width:3px;}}" +
+    "@media (min-width:1300px){.avance{left:28px;}}" +
+    "@media (max-width:700px){.avance{left:10px;top:136px;bottom:44px;width:2px;}}" +
     "@media print{.avance{display:none;}}";
   document.head.appendChild(estilo);
 
