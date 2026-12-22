@@ -2,12 +2,13 @@
    Sin JavaScript, cada foto sigue siendo un enlace a la imagen completa. */
 (function () {
   "use strict";
-  // Celular: "Ver más" muestra las fotos que siguen a las 6 primeras
+  // "Ver más" muestra las fotos que siguen a las primeras (6 en celular, 9 en computador)
   var mas = document.querySelector(".act-ver-mas"), galeria = document.getElementById("act-galeria");
   if (mas && galeria) mas.addEventListener("click", function () {
+    var oculta = [].slice.call(galeria.children).filter(function (a) { return !a.offsetHeight; })[0];
     galeria.classList.remove("es-plegada");
     mas.remove();
-    galeria.children[6].focus({ preventScroll: true });
+    if (oculta) oculta.focus({ preventScroll: true });
   });
 
   var enlaces = [].slice.call(document.querySelectorAll("a.act-foto"));

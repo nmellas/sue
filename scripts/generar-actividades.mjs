@@ -170,9 +170,9 @@ for (const a of actividades) {
     ENLACE: encuentro ? `<p class="act-pag-enlace"><a class="btn btn-primary" href="encuentro.html#programa">Ver repeticiones</a></p>` : "",
     // La galería incluye también la foto principal: ahí es donde se amplían
     GALERIA: a.fotos.length
-      ? `<section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria${a.fotos.length > 6 ? " es-plegada" : ""}" id="act-galeria">` +
+      ? `<section class="act-pag-seccion"><h2>Fotos</h2><div class="act-galeria${a.fotos.length > 6 ? " es-plegada" : ""}${a.fotos.length > 9 ? " es-larga" : ""}" id="act-galeria">` +
         a.fotos.map((_, i) => foto(a, i, "", "(max-width: 640px) 50vw, 270px", ' loading="lazy"')).join("\n") + `</div>` +
-        // Solo en celular (styles.css): se ven 6 fotos y este botón muestra el resto
+        // Se ven 6 fotos en celular y 9 en computador (styles.css); este botón muestra el resto
         (a.fotos.length > 6 ? `<button type="button" class="btn btn-ghost act-ver-mas" aria-controls="act-galeria">Ver más</button>` : "") + `</section>`
       : "",
     OTRAS: otras.length
