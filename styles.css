@@ -357,10 +357,12 @@ animation:draw 1.4s ease forwards;
 .curve{stroke-dashoffset:0;animation:none;}
 }
 
-/* La portada llena la primera pantalla: los cuadros de cifras aparecen recién al bajar.
+/* Solo en computador (pantalla ancha y apaisada): la portada llena la primera pantalla: los cuadros de cifras aparecen recién al bajar.
    --tope es lo que ocupan la cinta y la barra del menú (lo mide un script en index.html). */
+@media (min-width:901px) and (min-aspect-ratio:5/4){
 .hero{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--tope,140px));min-height:calc(100svh - var(--tope,140px));}
 .hero > .hero-grid{width:100%;}
+}
 
 /* ============ STAT STRIP ============ */
 .stat-strip{
