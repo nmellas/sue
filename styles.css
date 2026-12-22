@@ -96,11 +96,11 @@ margin-bottom:.9em;
 
 /* ============ TICKER ============ */
 .ticker-bar{
-background:var(--ink);
-color:var(--paper);
+background:var(--paper);
+color:var(--ink);
 overflow:hidden;
 white-space:nowrap;
-border-bottom:1px solid var(--brick-dark);
+border-bottom:1px solid var(--line);
 }
 .ticker-track{
 display:inline-flex;
