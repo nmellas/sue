@@ -80,7 +80,7 @@
     if (tipo === "back_forward" || (interna && tipo !== "reload")) return;
   } catch (e) {}
   h.classList.add("cargando");
-  setTimeout(function () { h.classList.remove("cargando"); }, 2500);   // tope: 2,5 s + 0,5 s de desvanecido = nunca más de 3 s
+  setTimeout(function () { h.classList.remove("cargando"); }, 2300);   // tope: 2,3 s + 0,5 s de desvanecido = nunca más de 3 s
 })(document.documentElement);
 </script>
 </head>
