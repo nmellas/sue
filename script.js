@@ -136,3 +136,43 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
+
+/* ==========================================================================
+   Línea de avance — SUE
+   Línea fina en el borde izquierdo de todas las páginas: se llena de rojo de
+   arriba hacia abajo según cuánto se ha bajado. En el final queda toda roja
+   (también en las páginas tan cortas que no se desplazan).
+   ========================================================================== */
+(function () {
+  "use strict";
+  var estilo = document.createElement("style");
+  estilo.textContent =
+    ".avance{position:fixed;left:0;top:0;bottom:0;width:4px;z-index:60;pointer-events:none;background:#E6DBC8;border-right:1px solid #FFFAF2;box-sizing:content-box;}" +
+    ".avance i{display:block;height:100%;background:#CD1729;transform:scaleY(0);transform-origin:top;will-change:transform;}" +
+    "@media (max-width:700px){.avance{width:3px;}}" +
+    "@media print{.avance{display:none;}}";
+  document.head.appendChild(estilo);
+
+  var linea = document.createElement("div"), relleno = document.createElement("i");
+  linea.className = "avance";
+  linea.setAttribute("aria-hidden", "true");
+  linea.appendChild(relleno);
+  document.body.appendChild(linea);
+
+  var pendiente = false;
+  function pintar() {
+    pendiente = false;
+    var total = document.documentElement.scrollHeight - window.innerHeight;
+    var parte = total > 1 ? window.pageYOffset / total : 1;
+    if (total - window.pageYOffset < 2) parte = 1;   // redondeos del navegador: al final, llena
+    relleno.style.transform = "scaleY(" + Math.max(0, Math.min(1, parte)) + ")";
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", pedir);
+  window.addEventListener("load", pedir);
+  // El largo de la página cambia al llegar publicaciones o desplegar fotos
+  if ("ResizeObserver" in window) new ResizeObserver(pedir).observe(document.body);
+  pintar();
+})();
