@@ -732,6 +732,8 @@ transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 .act-card-media{position:relative;aspect-ratio:3 / 2;background:var(--paper-2);border-bottom:1px solid var(--line);}
 /* Ancladas a la derecha: si se recortan los costados, el logo SUE de la esquina queda entero */
 .act-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:100% 50%;}
+/* Visita al Banco Central: centrada en el grupo, aunque se corte el logo */
+.act-card-media img[src*="visito-el-banco"]{object-position:50% 50%;}
 .act-badge{
 position:absolute;left:10px;bottom:10px;
 font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--white);
