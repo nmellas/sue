@@ -176,7 +176,8 @@ for (const a of actividades) {
         (a.fotos.length > 6 ? `<button type="button" class="btn btn-ghost act-ver-mas" aria-controls="act-galeria">Ver más</button>` : "") + `</section>`
       : "",
     OTRAS: otras.length
-      ? `<section class="act-pag-seccion"><h2>Otras actividades</h2><div class="act-grid">${otras.map(tarjeta).join("\n")}</div></section>`
+      ? `<section class="act-pag-seccion"><h2>Otras actividades</h2><div class="act-grid">${otras.map(tarjeta).join("\n")}</div>` +
+        `<p class="act-ver-todas"><a class="btn btn-ghost" href="actividades.html">Ver todas las actividades</a></p></section>`
       : "",
   };
   const html = plantilla.replace(/\{\{(\w+)\}\}/g, (_, k) => datos[k] ?? "");
