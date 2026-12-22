@@ -139,19 +139,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* ==========================================================================
    Línea de avance — SUE
-   Línea fina a la izquierda de todas las páginas: se llena de rojo de
+   Línea fina a la izquierda de todas las páginas (en celular no se muestra): se llena de rojo de
    arriba hacia abajo según cuánto se ha bajado. En el final queda toda roja
    (también en las páginas tan cortas que no se desplazan).
    ========================================================================== */
 (function () {
   "use strict";
+  var CELULAR = "(max-width:700px),(max-height:500px) and (pointer:coarse)";   // vertical u horizontal
   var estilo = document.createElement("style");
   // Una sola pieza en dos colores (sin una capa debajo de otra), para que no asome un filo claro
   estilo.textContent =
     // Separada del borde y con tope: empieza bajo la barra superior y termina antes del borde inferior.
     ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:1px;z-index:40;pointer-events:none;border-radius:2px;background:linear-gradient(#CD1729 var(--avance,0%),#E6DBC8 0);}" +
     "@media (min-width:1300px){.avance{left:28px;}}" +
-    "@media (max-width:700px){.avance{left:10px;top:136px;bottom:44px;width:1px;}}" +
+    "@media " + CELULAR + "{.avance{display:none;}}" +
     "@media print{.avance{display:none;}}";
   document.head.appendChild(estilo);
 
@@ -161,11 +162,12 @@ document.addEventListener('DOMContentLoaded', function () {
   document.body.appendChild(linea);
 
   // Siempre a la misma distancia de la barra superior, que al inicio de la página está más abajo por la cinta de cifras
-  var barra = document.querySelector(".site-header"), angosta = window.matchMedia("(max-width:700px)");
+  var barra = document.querySelector(".site-header"), celular = window.matchMedia(CELULAR);
   var pendiente = false;
   function pintar() {
     pendiente = false;
-    if (barra) linea.style.top = Math.round(Math.max(0, barra.getBoundingClientRect().bottom) + (angosta.matches ? 40 : 48)) + "px";
+    if (celular.matches) return;
+    if (barra) linea.style.top = Math.round(Math.max(0, barra.getBoundingClientRect().bottom) + 48) + "px";
     var total = document.documentElement.scrollHeight - window.innerHeight;
     var parte = total > 1 ? window.pageYOffset / total : 1;
     if (total - window.pageYOffset < 2) parte = 1;   // redondeos del navegador: al final, llena
