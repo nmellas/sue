@@ -104,13 +104,56 @@
     consumidor: { cap: "FIG. 05 — ELECCIÓN DEL CONSUMIDOR", svg: consumidor }
   };
 
+  /* ---------- Oferta y demanda en movimiento ----------
+     Una curva a la vez se traslada despacio y vuelve; el equilibrio E (punto, guías y letra)
+     sigue siempre el cruce. Parte cuando las curvas terminan de dibujarse, se detiene si el
+     gráfico no está a la vista y no se activa con "reducir movimiento". */
+  function animarMercado(svg) {
+    if (!svg || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var q = function (c) { return svg.querySelector(c); };
+    var dem = q(".curve-demand"), ofe = q(".curve-supply"), rotD = q(".rot-demanda"), rotO = q(".rot-oferta");
+    var punto = q(".eq-punto"), v = q(".eq-v"), h = q(".eq-h"), e = q(".eq-e");
+    if (!dem || !ofe || !rotD || !rotO || !punto || !v || !h || !e) return;
+
+    var PEND = 180 / 280, MOVER = 2600, PAUSA = 1500;   // pendiente de las curvas; milisegundos
+    // Traslado vertical de cada curva [demanda, oferta]: negativo = hacia arriba
+    var PASOS = [[0, 0], [-24, 0], [0, 0], [0, 24], [0, 0], [20, 0], [0, 0], [0, -20]];
+
+    function dibujar(d, o) {
+      var x = (200 + (o - d) / (2 * PEND)).toFixed(2), y = (140 + (d + o) / 2).toFixed(2);   // cruce de ambas curvas
+      dem.setAttribute("transform", "translate(0 " + d.toFixed(2) + ")"); rotD.setAttribute("transform", "translate(0 " + d.toFixed(2) + ")");
+      ofe.setAttribute("transform", "translate(0 " + o.toFixed(2) + ")"); rotO.setAttribute("transform", "translate(0 " + o.toFixed(2) + ")");
+      punto.setAttribute("cx", x); punto.setAttribute("cy", y);
+      v.setAttribute("x1", x); v.setAttribute("x2", x); v.setAttribute("y2", y);
+      h.setAttribute("x2", x); h.setAttribute("y1", y); h.setAttribute("y2", y);
+      e.setAttribute("transform", "translate(" + (x - 200).toFixed(2) + " " + (y - 140).toFixed(2) + ")");
+    }
+
+    var t = 0, antes = 0, cuadro = 0;
+    function avanzar(ahora) {
+      t += Math.min(50, ahora - (antes || ahora)); antes = ahora;
+      var ciclo = MOVER + PAUSA, n = Math.floor(t / ciclo), k = Math.min(1, (t % ciclo) / MOVER);
+      var a = PASOS[n % PASOS.length], b = PASOS[(n + 1) % PASOS.length];
+      k = (1 - Math.cos(Math.PI * k)) / 2;   // parte y llega suave
+      dibujar(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k);
+      cuadro = requestAnimationFrame(avanzar);
+    }
+    ofe.addEventListener("animationend", function () {
+      new IntersectionObserver(function (en) {
+        cancelAnimationFrame(cuadro); antes = 0;
+        if (en[en.length - 1].isIntersecting) cuadro = requestAnimationFrame(avanzar);
+      }).observe(svg);
+    }, { once: true });
+  }
+
   /* ---------- Selección y reemplazo ---------- */
   var cont = document.getElementById("hero-grafico");
   if (!cont) return;
   var forzado = (location.search.match(/[?&]grafico=([a-z]+)/) || [])[1];
   var id = (forzado && GRAFICOS.hasOwnProperty(forzado)) ? forzado : elegirId(Math.random());
   var g = GRAFICOS[id];
-  if (!g) return; // oferta y demanda: se deja el HTML tal cual
+  if (!g) { animarMercado(cont.querySelector("svg")); return; } // oferta y demanda: se deja el dibujo del HTML y se le da movimiento
 
   var tmp = document.createElement("div");
   tmp.innerHTML = g.svg();

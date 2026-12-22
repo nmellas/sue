@@ -151,13 +151,13 @@
           <path class="curve curve-supply" d="M 60 230 L 340 50" fill="none" stroke="#b98a1f" stroke-width="2.5"/>
 
           <!-- punto de equilibrio -->
-          <circle cx="200" cy="140" r="5" fill="#172340"/>
-          <line x1="200" y1="140" x2="200" y2="260" stroke="#172340" stroke-width="1" stroke-dasharray="3 4"/>
-          <line x1="40" y1="140" x2="200" y2="140" stroke="#172340" stroke-width="1" stroke-dasharray="3 4"/>
-          <text x="206" y="132" font-family="Newsreader" font-style="italic" font-size="16" fill="#172340">E</text>
+          <circle class="eq-punto" cx="200" cy="140" r="5" fill="#172340"/>
+          <line class="eq-v" x1="200" y1="260" x2="200" y2="140" stroke="#172340" stroke-width="1" stroke-dasharray="3 4"/>
+          <line class="eq-h" x1="40" y1="140" x2="200" y2="140" stroke="#172340" stroke-width="1" stroke-dasharray="3 4"/>
+          <text class="eq-e" x="206" y="132" font-family="Newsreader" font-style="italic" font-size="16" fill="#172340">E</text>
 
-          <text x="246" y="62" font-family="Montserrat" font-size="11" fill="#b98a1f">Oferta</text>
-          <text x="244" y="220" font-family="Montserrat" font-size="11" fill="#a83b2c">Demanda</text>
+          <text class="rot-oferta" x="246" y="62" font-family="Montserrat" font-size="11" fill="#b98a1f">Oferta</text>
+          <text class="rot-demanda" x="244" y="220" font-family="Montserrat" font-size="11" fill="#a83b2c">Demanda</text>
         </svg>
         <div class="cap">
           <span id="hero-grafico-cap">FIG. 01 — MODELO DE MERCADO</span>
@@ -165,7 +165,7 @@
         </div>
       </div>
       <!-- Cambia el gráfico en cada visita (90 % oferta y demanda). Va aquí, justo después del marco, para que el cambio ocurra antes de pintar. -->
-      <script src="grafico-hero.js?v=9"></script>
+      <script src="grafico-hero.js?v=10"></script>
     </div>
   </section>
 
