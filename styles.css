@@ -96,7 +96,7 @@ margin-bottom:.9em;
 
 /* ============ TICKER ============ */
 .ticker-bar{
-background:var(--paper);
+background:#EDE4D4; /* hueso más oscuro que el fondo de la web */
 color:var(--ink);
 overflow:hidden;
 white-space:nowrap;
