@@ -60,6 +60,7 @@
 .footer-links a{color:#d7dae2;text-decoration:none;font-size:13.5px;}
 .footer-links a:hover{color:var(--gold);}
 .footer-small{font-size:13.5px;}
+.footer-links.footer-miembros{margin-top:18px;}
 .footer-social{display:flex;gap:14px;margin-top:16px;}
 .footer-social a{color:var(--paper);opacity:.85;transition:opacity .15s ease, color .15s ease;}
 .footer-social a:hover{opacity:1;color:var(--gold);}
