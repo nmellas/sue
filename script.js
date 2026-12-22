@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Una sola pieza en dos colores (sin una capa debajo de otra), para que no asome un filo claro
   estilo.textContent =
     // Separada del borde y con tope: empieza bajo la barra superior y termina antes del borde inferior.
-    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:2px;z-index:40;pointer-events:none;border-radius:2px;background:linear-gradient(#CD1729 var(--avance,0%),#E6DBC8 0);box-shadow:0 0 2px rgba(50,0,6,.3);}" +
+    ".avance{position:fixed;left:14px;top:150px;bottom:56px;width:1px;z-index:40;pointer-events:none;border-radius:2px;background:linear-gradient(#CD1729 var(--avance,0%),#E6DBC8 0);}" +
     "@media (min-width:1300px){.avance{left:28px;}}" +
     "@media (max-width:700px){.avance{left:10px;top:136px;bottom:44px;width:1px;}}" +
     "@media print{.avance{display:none;}}";
@@ -160,9 +160,12 @@ document.addEventListener('DOMContentLoaded', function () {
   linea.setAttribute("aria-hidden", "true");
   document.body.appendChild(linea);
 
+  // Siempre a la misma distancia de la barra superior, que al inicio de la página está más abajo por la cinta de cifras
+  var barra = document.querySelector(".site-header"), angosta = window.matchMedia("(max-width:700px)");
   var pendiente = false;
   function pintar() {
     pendiente = false;
+    if (barra) linea.style.top = Math.round(Math.max(0, barra.getBoundingClientRect().bottom) + (angosta.matches ? 40 : 48)) + "px";
     var total = document.documentElement.scrollHeight - window.innerHeight;
     var parte = total > 1 ? window.pageYOffset / total : 1;
     if (total - window.pageYOffset < 2) parte = 1;   // redondeos del navegador: al final, llena
@@ -170,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
 
-  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("scroll", pintar, { passive: true });   // directo: el navegador ya avisa una vez por cuadro
   window.addEventListener("resize", pedir);
   window.addEventListener("load", pedir);
   // El largo de la página cambia al llegar publicaciones o desplegar fotos
