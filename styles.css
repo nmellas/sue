@@ -1045,6 +1045,7 @@ text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1p
 }
 .compartir button:hover{color:var(--brick-dark);}
 .compartir a:focus-visible, .compartir button:focus-visible{outline:2px solid var(--brick);outline-offset:2px;}
+.compartir .compartir-mas{display:grid;place-items:center;width:42px;}
 @media (max-width:700px){.compartir-titulo{flex-basis:100%;}.compartir-redes{margin-left:-11px;}}
 
 .article-image{

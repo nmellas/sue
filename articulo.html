@@ -8,7 +8,7 @@
 <meta name="description" content="Columnas, artículos y papers elaborados por miembros de la Sociedad Universitaria de Economía.">
 <link rel="preload" href="/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=85">
+<link rel="stylesheet" href="styles.css?v=86">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -447,7 +447,7 @@
   }
 
   /* ---------- Compartir (arriba y al final de la publicación) ----------
-     Enlaces normales, sin códigos de seguimiento de las redes. "Más" abre el menú
+     Enlaces normales, sin códigos de seguimiento de las redes. El símbolo de compartir abre el menú
      propio del celular, que incluye Instagram y el resto de las aplicaciones. */
   function iconoRed(d) {
     return '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -458,6 +458,10 @@
     ["X", "https://x.com/intent/post?text={t}&url={u}", "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"],
     ["Facebook", "https://www.facebook.com/sharer/sharer.php?u={u}", "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"]
   ];
+
+  var ICONO_COMPARTIR = '<button type="button" class="compartir-mas" aria-label="Compartir con otra aplicación">' +
+    '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 15V3M8 6.8 12 3l4 3.8M8 10.5H5.5V21h13V10.5H16"/></svg></button>';
 
   function copiarEnlace(url, boton) {
     function listo(ok) {
@@ -488,9 +492,8 @@
     }).join("");
     var tactil = navigator.share && window.matchMedia("(hover:none)").matches;
     document.querySelectorAll("[data-compartir]").forEach(function (caja) {
-      caja.innerHTML = '<span class="compartir-titulo">Compartir</span><span class="compartir-redes">' + enlaces + "</span>" +
-        '<button type="button" class="compartir-copiar" aria-live="polite">Copiar enlace</button>' +
-        (tactil ? '<button type="button" class="compartir-mas" aria-label="Más opciones para compartir">Más</button>' : "");
+      caja.innerHTML = '<span class="compartir-titulo">Compartir</span><span class="compartir-redes">' + enlaces + (tactil ? ICONO_COMPARTIR : "") + "</span>" +
+        '<button type="button" class="compartir-copiar" aria-live="polite">Copiar enlace</button>';
       caja.querySelector(".compartir-copiar").addEventListener("click", function () { copiarEnlace(url, this); });
       if (tactil) caja.querySelector(".compartir-mas").addEventListener("click", function () {
         navigator.share({ title: titulo, url: url }).catch(function () {});   // cerrar el menú no es un error
