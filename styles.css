@@ -1028,6 +1028,13 @@ display:block;width:100%;height:auto;
 border:1.5px solid var(--ink);border-radius:3px;
 }
 .article-body-image.es-transparente{border:0;border-radius:0;} /* fondo transparente: va suelta, sin marco */
+/* IPoM de diciembre 2026: los gráficos ya traen el color de fondo de la web, van sin marco */
+.article-body-image[src*="ipom-de-diciembre-2026"]{border:0;border-radius:0;}
+@media (max-width:700px){
+/* En celular la portada va de borde a borde (compensa el margen de .article-container) */
+.article-hero-image{width:calc(100% + 64px);max-width:none;margin:0 -32px 36px;border:0;border-radius:0;}
+.article-body-image[src*="ipom-de-diciembre-2026"]{width:calc(100% + 64px);max-width:none;margin:0 -32px;}
+}
 .article-body-figure figcaption{
 font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);
 margin-top:10px;text-align:center;text-wrap:balance;
