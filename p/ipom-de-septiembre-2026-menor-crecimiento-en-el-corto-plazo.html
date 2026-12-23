@@ -9,7 +9,7 @@
 <meta name="description" content="La desaceleración de la demanda interna y el deterioro del mercado laboral llevaron al Banco Central a recortar a la baja su proyección de crecimiento para 2026. ¿Qué cambió respecto de junio y qué…">
 <link rel="preload" href="/fonts/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=84">
+<link rel="stylesheet" href="styles.css?v=85">
 <!-- Conexión anticipada al servidor de las fotos de Drive (formularios) -->
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <!-- Ícono de la pestaña -->
@@ -183,6 +183,8 @@
     // Negrita: **texto** o __texto__
     text = text.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
     text = text.replace(/__([\s\S]+?)__/g, '<strong>$1</strong>');
+    // Frase destacada en rojo: ==texto== (la negrita queda para nombres y subtítulos)
+    text = text.replace(/==(?=\S)([^=\n]+?)==/g, '<mark>$1</mark>');
     // Tachado: ~~texto~~
     text = text.replace(/~~([\s\S]+?)~~/g, '<del>$1</del>');
     // Código inline: `texto`
@@ -448,7 +450,7 @@
   }
 
   /* ---------- Compartir (arriba y al final de la publicación) ----------
-     Enlaces normales, sin códigos de seguimiento de las redes. "Más opciones" abre el menú
+     Enlaces normales, sin códigos de seguimiento de las redes. "Más" abre el menú
      propio del celular, que incluye Instagram y el resto de las aplicaciones. */
   function iconoRed(d) {
     return '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -491,7 +493,7 @@
     document.querySelectorAll("[data-compartir]").forEach(function (caja) {
       caja.innerHTML = '<span class="compartir-titulo">Compartir</span><span class="compartir-redes">' + enlaces + "</span>" +
         '<button type="button" class="compartir-copiar" aria-live="polite">Copiar enlace</button>' +
-        (tactil ? '<button type="button" class="compartir-mas">Más opciones</button>' : "");
+        (tactil ? '<button type="button" class="compartir-mas" aria-label="Más opciones para compartir">Más</button>' : "");
       caja.querySelector(".compartir-copiar").addEventListener("click", function () { copiarEnlace(url, this); });
       if (tactil) caja.querySelector(".compartir-mas").addEventListener("click", function () {
         navigator.share({ title: titulo, url: url }).catch(function () {});   // cerrar el menú no es un error

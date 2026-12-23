@@ -1099,6 +1099,7 @@ color:var(--ink-soft);white-space:pre-wrap;
 }
 
 .article-body strong{color:var(--negroclaro);font-weight:700;}
+.article-body mark{background:none;color:var(--brick);font-weight:inherit;} /* ==frase destacada== */
 .article-body em{font-style:italic;}
 .article-body del{color:var(--ink-faint);text-decoration:line-through;}
 
