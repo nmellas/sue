@@ -285,7 +285,15 @@ font-style:italic;color:var(--brick);font-weight:500;
 .hero .eyebrow{margin-bottom:14px;}
 .hero-sub{font-size:17px;max-width:46ch;margin-bottom:2.2em;}
 .hero-actions{margin-top:8px;}
-.hero-actions .btn{min-width:220px;justify-content:center;text-align:center;}
+.hero-actions{display:flex;gap:14px;}
+.hero-actions .btn{flex:0 1 220px;justify-content:center;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px;}
+.hero-actions .solo-celular{display:none;}
+@media (max-width:700px){
+.hero-actions{gap:12px;}
+.hero-actions .btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;}
+.hero-actions .solo-ancho{display:none;}
+.hero-actions .solo-celular{display:inline;}
+}
 .hero-grid{align-items:stretch;}
 .hero-grid > div:first-child{display:flex;flex-direction:column;justify-content:center;}
 .hero-grid{grid-template-columns:1fr 1.1fr;gap:64px;}
@@ -401,19 +409,21 @@ text-transform:uppercase;letter-spacing:.08em;
    (lo mide un script en index.html). */
 @media (min-width:901px) and (min-aspect-ratio:5/4){
 .hero{
---franja:84px;--alto:calc(100vh - var(--tope,140px) - var(--franja));--alto:calc(100svh - var(--tope,140px) - var(--franja));
+--franja:108px;--alto:calc(100vh - var(--tope,140px) - var(--franja));--alto:calc(100svh - var(--tope,140px) - var(--franja));
 display:flex;flex-direction:column;justify-content:center;min-height:var(--alto);padding:28px 0;
 }
 .hero > .hero-grid{width:100%;}
 .hero .chart-frame svg{max-height:max(260px, calc(var(--alto) - 84px));} /* en pantallas bajas el gráfico se achica para que quepa todo */
-.stat-strip{height:84px;}
+.stat-strip{height:108px;}
 .stat-strip .container{height:100%;}
 .stat{padding:0 24px;display:flex;flex-direction:column;justify-content:center;}
-.stat .num{font-size:29px;line-height:1.15;}
-.stat .label{font-size:11px;}
+.stat .num{font-size:36px;line-height:1.15;}
+.stat .label{font-size:12px;}
 }
 @media (min-width:901px) and (min-aspect-ratio:5/4) and (max-height:720px){
-.hero{padding:18px 0;}
+.hero{--franja:92px;padding:16px 0;}
+.stat-strip{height:92px;}
+.stat .num{font-size:31px;}
 .hero h1{font-size:46px;}
 .hero-sub{margin-bottom:1.4em;}
 }
@@ -666,7 +676,7 @@ padding:24px 24px 22px;
 background:var(--white);border:1px solid var(--line);border-radius:3px;
 transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
-.pub-archive .pub-row:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(17,17,17,.5);}
+@media (hover:hover){.pub-archive .pub-row:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(17,17,17,.5);}}
 .pub-archive .pub-row .read{margin-top:auto;align-self:flex-start;}
 /* Toda la tarjeta abre el artículo: el enlace "Leer" se estira sobre la tarjeta */
 .pub-archive .pub-row{position:relative;cursor:pointer;}
@@ -732,7 +742,7 @@ display:flex;flex-direction:column;overflow:hidden;
 background:var(--white);border:1px solid var(--line);border-radius:3px;
 transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
-.act-card:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(17,17,17,.5);}
+@media (hover:hover){.act-card:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(17,17,17,.5);}}
 .act-card-media{position:relative;aspect-ratio:3 / 2;background:var(--paper-2);border-bottom:1px solid var(--line);}
 /* Ancladas a la derecha: si se recortan los costados, el logo SUE de la esquina queda entero */
 .act-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:100% 50%;}
@@ -956,12 +966,20 @@ padding-top:20px;font-family:var(--font-mono);font-size:11.5px;color:rgba(255,25
 }
 @media (max-width:760px){.footer-grid{grid-template-columns:1fr;}}
 
+/* Tarjetas en pantallas táctiles: al mantener el dedo solo se levantan. Se apagan el efecto del mouse, el
+   "levantar enlace" del iPhone (movía la tarjeta por su cuenta), la selección de texto y el arrastre hacia los lados. */
+@media (hover:none){
+.pub-archive .pub-row, .act-card{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;}
+.pub-archive .pub-row, .pub-archive .pub-row *, .act-card, .act-card *{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;}
+.pub-archive .pub-row:active, .act-card:active{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(17,17,17,.5);}
+}
+
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce){
 html{scroll-behavior:auto;}
 .ticker-track{animation:none;}
 *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-.act-card:hover, .pub-archive .pub-row:hover{transform:none;}
+.act-card:is(:hover,:active), .pub-archive .pub-row:is(:hover,:active){transform:none;}
 }
 
 /* ============ ARTÍCULO (detalle de publicación) ============ */

@@ -17,6 +17,9 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+/* Safari en iPhone solo aplica :active (tarjetas que se levantan al presionarlas) si la página escucha los toques */
+document.addEventListener("touchstart", function () {}, { passive: true });
+
 /* Cierra el menú del celular al tocar cualquier parte fuera de él */
 (function () {
   var boton = document.querySelector(".nav-toggle");
