@@ -91,6 +91,9 @@ var SUE_IMAGEN = (function () {
     });
   }
 
+  // En las miniaturas va solo el día; la hora aparece al abrir la publicación
+  function soloDia(txt) { return String(txt).replace(/[\sT,]+\d{1,2}:\d{2}(:\d{2})?.*$/, ""); }
+
   function miniatura(pub, i) {
     var src = SUE_IMAGEN.url(pub.imagen, 900);
     if (!src) return "";
@@ -145,6 +148,7 @@ var SUE_IMAGEN = (function () {
     var list = document.getElementById("pub-list");
     var empty = document.getElementById("pub-empty");
     if (!list) return;
+    list.style.minHeight = "0";   // ya llegaron los datos: no hace falta reservar espacio (styles.css)
 
     if (!items.length) {
       list.innerHTML = "";
@@ -162,7 +166,7 @@ var SUE_IMAGEN = (function () {
             "<div>" +
               '<span class="meta">' + escapeHtml(pub.tipo).toUpperCase() +
                 (pub.autor ? " · " + escapeHtml(pub.autor) : "") +
-                (pub.fecha ? " · " + escapeHtml(pub.fecha) : "") +
+                (pub.fecha ? " · " + escapeHtml(soloDia(pub.fecha)) : "") +
               "</span>" +
               "<h3>" + escapeHtml(pub.titulo) + "</h3>" +
               "<p>" + escapeHtml(pub.resumen) + "</p>" +
