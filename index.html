@@ -434,7 +434,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous"></script>
 <script src="indicators.js"></script>
 <script src="fotos-drive.js"></script>
-<script src="publicaciones-data.js?v=5"></script>
+<script src="publicaciones-data.js?v=6"></script>
 <script src="script.js?v=9"></script>
 <script>
 /* Última publicación en el inicio */
@@ -461,7 +461,7 @@
     var link = document.getElementById("latest-pub-link");
     if (!tag || !title || !resumen || !link) return;
 
-    tag.textContent = (pub.tipo || "Artículo").split(",").map(function (t) { return t.trim(); }).filter(Boolean).join(" · ").toUpperCase();
+    tag.textContent = (pub.tipo || "Artículo").split(",").map(function (t) { return t.trim(); }).filter(Boolean).join(" · ").toUpperCase().replace(/\bIPOM\b/g, "IPoM");
     title.textContent = pub.titulo || "Sin título";
     resumen.textContent = pub.resumen || "";
     if (autor) { autor.textContent = pub.autor ? "Por " + pub.autor : ""; autor.hidden = !pub.autor; }

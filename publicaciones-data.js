@@ -168,7 +168,7 @@ var SUE_IMAGEN = (function () {
           '<div class="pub-row' + (pub.imagen ? " has-thumb" : "") + '" data-tipo="' + escapeHtml(pub.tipo) + '">' +
             miniatura(pub, i) +
             "<div>" +
-              '<span class="meta">' + escapeHtml(tipos(pub.tipo).join(" · ").toUpperCase()) +
+              '<span class="meta">' + escapeHtml(tipos(pub.tipo).join(" · ").toUpperCase().replace(/\bIPOM\b/g, "IPoM")) +
                 (pub.autor ? " · " + escapeHtml(pub.autor) : "") +
                 (pub.fecha ? " · " + escapeHtml(soloDia(pub.fecha)) : "") +
               "</span>" +

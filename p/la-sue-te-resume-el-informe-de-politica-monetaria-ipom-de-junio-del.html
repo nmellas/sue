@@ -129,7 +129,7 @@
 <script src="fotos-drive.js"></script>
 <!-- Se carga para usar el MISMO enlace CSV que publicaciones.html (CONFIG.CSV_URL).
      Así el número de artículo en "articulo.html?id=…" siempre coincide. -->
-<script src="publicaciones-data.js?v=5"></script>
+<script src="publicaciones-data.js?v=6"></script>
 <script src="script.js?v=9"></script>
 <script>
   // Enlace de la hoja: se toma de publicaciones-data.js.
@@ -537,7 +537,9 @@
         var tipo = (getField(row, ["Tipo"]) || "ARTÍCULO").split(",").map(function (t) { return t.trim(); }).filter(Boolean).join(" · ").toUpperCase();
         var autor = getField(row, ["Autor", "Autor(es)"]) || "Anónimo";
         var fecha = getField(row, ["Fecha", "Marca temporal"]);
-        document.getElementById("art-meta").innerText = [tipo, autor, fecha].filter(Boolean).join(" · ");
+        // La línea va en mayúsculas (styles.css), salvo "IPoM", que conserva su escritura
+        document.getElementById("art-meta").innerHTML = escapeHtml([tipo, autor, fecha].filter(Boolean).join(" · "))
+          .replace(/\bIPOM\b/g, '<span style="text-transform:none">IPoM</span>');
 
         document.getElementById("art-title").innerText = titulo;
         document.getElementById("art-resumen").innerText = getField(row, ["Resumen"]);
