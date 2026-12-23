@@ -363,5 +363,32 @@ window.SUE_FOTOS = {
   "tipo": "publicacion",
   "titulo": "IPoM de septiembre 2026: menor crecimiento en el corto plazo, recuperación de la inversión y pocos cambios en la inflación",
   "transparente": false
+ },
+ "1rb9ifgDrQ0-a9Jo0XfvRIro4YyzDkDSQ": {
+  "src": "img/publicaciones/ipom-de-diciembre-2026-alza-de-la-tpm-en-medio-de-una-portada.jpg",
+  "src800": "img/publicaciones/ipom-de-diciembre-2026-alza-de-la-tpm-en-medio-de-una-portada-800.jpg",
+  "ancho": 1600,
+  "alto": 900,
+  "tipo": "publicacion",
+  "titulo": "IPoM de diciembre 2026: alza de la TPM en medio de una economía en contracción",
+  "transparente": false
+ },
+ "1ugkAiWqqq-fTg-CsmVf-XZmSaqtoFvMF": {
+  "src": "img/publicaciones/ipom-de-diciembre-2026-alza-de-la-tpm-en-medio-de-una-1.jpg",
+  "src800": "img/publicaciones/ipom-de-diciembre-2026-alza-de-la-tpm-en-medio-de-una-1-800.jpg",
+  "ancho": 1600,
+  "alto": 1230,
+  "tipo": "publicacion",
+  "titulo": "IPoM de diciembre 2026: alza de la TPM en medio de una economía en contracción",
+  "transparente": false
+ },
+ "1XHP4R47QzjNMZMIV6NlECUO4CJ8jIxIQ": {
+  "src": "img/publicaciones/ipom-de-diciembre-2026-alza-de-la-tpm-en-medio-de-una-2.jpg",
+  "src800": "img/publicaciones/ipom-de-diciembre-2026-alza-de-la-tpm-en-medio-de-una-2-800.jpg",
+  "ancho": 1600,
+  "alto": 1010,
+  "tipo": "publicacion",
+  "titulo": "IPoM de diciembre 2026: alza de la TPM en medio de una economía en contracción",
+  "transparente": false
  }
 };
