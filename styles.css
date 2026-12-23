@@ -1026,6 +1026,27 @@ font-family:var(--font-display);font-style:italic;font-weight:400;
 font-size:17px;line-height:1.55;color:var(--ink-soft);margin:18px 0 0;
 }
 
+/* Compartir una publicación: redes, copiar enlace y (en celular) el menú del teléfono */
+.compartir{
+display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:2px;
+margin-top:22px;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;color:var(--brick);
+}
+.compartir:empty{display:none;}
+.article-header .compartir{margin-bottom:-14px;}
+.compartir-final{margin-top:44px;padding-top:18px;border-top:1px solid var(--brick);}
+.compartir-titulo{text-transform:uppercase;}
+.compartir-redes{display:inline-flex;margin:0 -4px;}
+.compartir-redes a{display:grid;place-items:center;width:42px;height:44px;color:var(--brick);transition:transform .18s ease,color .18s ease;}
+.compartir-redes a:hover{transform:translateY(-2px);color:var(--brick-dark);}
+.compartir button{
+-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;min-height:44px;
+font:inherit;letter-spacing:.02em;color:var(--brick);cursor:pointer;
+text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+}
+.compartir button:hover{color:var(--brick-dark);}
+.compartir a:focus-visible, .compartir button:focus-visible{outline:2px solid var(--brick);outline-offset:2px;}
+@media (max-width:700px){.compartir-titulo{flex-basis:100%;}.compartir-redes{margin-left:-11px;}}
+
 .article-image{
 display:block;width:100%;height:auto;margin:34px 0;
 }

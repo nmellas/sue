@@ -15,6 +15,7 @@
 
    Encabezados que lee (exactos, sin importar mayúsculas):
    Estado, Tipo, Título, Autor, Fecha, Categoría, Resumen.
+   Tipo admite varias categorías separadas por coma (ej.: "Artículo, IPoM").
    Imagen: cualquier columna cuyo nombre contenga "imagen" o "portada".
    Acepta archivos subidos por el formulario (enlaces de Drive) o
    enlaces directos a imágenes.
@@ -91,6 +92,9 @@ var SUE_IMAGEN = (function () {
     });
   }
 
+  // "Artículo, IPoM" → ["Artículo", "IPoM"]
+  function tipos(txt) { return String(txt).split(",").map(function (t) { return t.trim(); }).filter(Boolean); }
+
   // En las miniaturas va solo el día; la hora aparece al abrir la publicación
   function soloDia(txt) { return String(txt).replace(/[\sT,]+\d{1,2}:\d{2}(:\d{2})?.*$/, ""); }
 
@@ -164,7 +168,7 @@ var SUE_IMAGEN = (function () {
           '<div class="pub-row' + (pub.imagen ? " has-thumb" : "") + '" data-tipo="' + escapeHtml(pub.tipo) + '">' +
             miniatura(pub, i) +
             "<div>" +
-              '<span class="meta">' + escapeHtml(pub.tipo).toUpperCase() +
+              '<span class="meta">' + escapeHtml(tipos(pub.tipo).join(" · ").toUpperCase()) +
                 (pub.autor ? " · " + escapeHtml(pub.autor) : "") +
                 (pub.fecha ? " · " + escapeHtml(soloDia(pub.fecha)) : "") +
               "</span>" +
@@ -188,11 +192,11 @@ var SUE_IMAGEN = (function () {
     if (!row) return;
     if (!items.length) { row.innerHTML = ""; return; }
 
-    var tipos = ["Todos"].concat(
-      Array.from(new Set(items.map(function (p) { return p.tipo; })))
+    var botones = ["Todos"].concat(
+      Array.from(new Set(items.reduce(function (todos, p) { return todos.concat(tipos(p.tipo)); }, [])))
     );
 
-    row.innerHTML = tipos
+    row.innerHTML = botones
       .map(function (t, i) {
         return '<button type="button" class="filter-btn' + (i === 0 ? " active" : "") + '" data-tipo="' + escapeHtml(t) + '">' + escapeHtml(t) + "</button>";
       })
@@ -203,7 +207,7 @@ var SUE_IMAGEN = (function () {
         row.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
         var tipo = btn.getAttribute("data-tipo");
-        var filtered = tipo === "Todos" ? items : items.filter(function (p) { return p.tipo === tipo; });
+        var filtered = tipo === "Todos" ? items : items.filter(function (p) { return tipos(p.tipo).indexOf(tipo) !== -1; });
         renderList(filtered);
       });
     });

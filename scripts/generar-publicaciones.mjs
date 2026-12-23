@@ -193,7 +193,7 @@ for (const [id, fila] of filas.entries()) {
     `<meta property="og:image" content="${esc(imagen)}">`,
     `<meta property="og:image:alt" content="${esc(titulo)}">`,
     autor ? `<meta property="article:author" content="${esc(autor)}">` : "",
-    `<meta property="article:section" content="${esc(tipo)}">`,
+    `<meta property="article:section" content="${esc(tipo.split(",")[0].trim())}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
   ].filter(Boolean).join("\n");
 
